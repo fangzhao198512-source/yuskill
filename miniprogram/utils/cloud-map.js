@@ -1,0 +1,5 @@
+function point(p){return p&&p.crs==='GCJ02'&&Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)&&Math.abs(p.latitude)<=90&&Math.abs(p.longitude)<=180}
+function bounds(p,b){if(!b)return true;return b.crs==='GCJ02'&&p.latitude>=b.south&&p.latitude<=b.north&&(b.west<=b.east?p.longitude>=b.west&&p.longitude<=b.east:p.longitude>=b.west||p.longitude<=b.east)}
+function filter(items,{type='全部',search='',onlyOpen=true,region=null}={}){const term=search.trim().toLowerCase();return items.filter(x=>point(x.location)&&(!onlyOpen||!x.closed)&&(type==='全部'||x.subtype===type)&&bounds(x.location,region)&&(!term||[x.title,x.summary,x.location.name,x.location.address].join(' ').toLowerCase().includes(term)))}
+function pins(values={}){const result={};for(const key of ['eventPlace','itemPlace'])if(point(values[key])){const p=values[key];result[key]={latitude:p.latitude,longitude:p.longitude,name:typeof p.name==='string'?p.name.slice(0,100):'',address:typeof p.address==='string'?p.address.slice(0,200):'',crs:'GCJ02'}}return result}
+module.exports={point,bounds,filter,pins};

@@ -1,0 +1,23 @@
+<block wx:if="{{cloudMain && (tab==='jobIntents'||tab==='jobFeedback')}}">
+ <view class="page-title">{{tab==='jobIntents'?'我的接活意向':'我的工作地点反馈'}}</view>
+ <view class="notice">个人意向不等于录用或预约，不占招聘名额。这里保留原岗位快照，不代表岗位当前仍在招聘。地点反馈是到场者自述，不是平台认证。</view>
+ <button data-target="jobIntents" bindtap="openJobRecords" disabled="{{cloudBusy}}">接活意向</button><button data-target="jobFeedback" bindtap="openJobRecords" disabled="{{cloudBusy}}">地点反馈</button>
+ <view wx:if="{{jobIntentError}}" class="notice">{{jobIntentError}}</view><view wx:if="{{tab==='jobIntents' && jobIntentSelection && jobIntentState.jobId===jobIntentSelection}}" class="panel"><view>当前选定：{{jobIntentState.intent.snapshot.title}}</view><button wx:if="{{jobIntentState.canCancel}}" data-action="cancel" bindtap="changeJobIntent" disabled="{{cloudBusy || jobIntentPending}}">取消这条个人意向</button><view wx:else>这条意向目前不可取消。</view></view>
+ <view wx:if="{{jobRecordsError}}" class="notice">{{jobRecordsError}}</view>
+ <view wx:for="{{jobRecords}}" wx:key="id" class="panel">
+  <view class="name">{{item.snapshot.title}}</view><view wx:if="{{item.snapshot.redacted}}" class="notice">原发布者已注销，原招聘联系信息已移除；你的意向和反馈记录仍保留。</view><view class="muted">{{item.statusLabel}} · {{item.timeLabel}}</view>
+  <button wx:if="{{tab==='jobIntents'}}" data-id="{{item.jobId}}" bindtap="selectIntentRecord" disabled="{{cloudBusy}}">核对意向状态</button><button wx:if="{{tab==='jobIntents' && item.canFeedback}}" data-id="{{item.jobId}}" bindtap="openJobFeedback" disabled="{{cloudBusy}}">反馈实际工作地点</button><view>原招聘主体：{{item.snapshot.subject.displayName}}</view><view>原工作地址：{{item.snapshot.workAddress}}</view><view>原开始时间：{{item.startLabel}}</view>
+  <block wx:if="{{tab==='jobFeedback'}}"><view>{{item.choiceLabel}}</view><view class="post-text">{{item.note}}</view><view wx:if="{{item.reason}}">处理说明：{{item.reason}}</view></block>
+ </view>
+ <view wx:if="{{jobRecordsLoaded && !jobRecords.length && !jobRecordsError}}" class="empty">暂无{{tab==='jobIntents'?'接活意向':'地点反馈'}}记录。</view>
+ <button wx:if="{{jobRecordsMore}}" bindtap="moreJobRecords" disabled="{{cloudBusy}}">继续加载</button><button bindtap="refreshJobRecords" disabled="{{cloudBusy}}">刷新记录</button><button data-tab="me" bindtap="tab">返回我的</button>
+</block>
+
+<view wx:if="{{cloudMain && jobFeedbackOpen}}" class="overlay"><view class="sheet">
+ <view class="section">工作地点反馈</view><view>{{jobFeedbackTarget.snapshot.title}}</view><view wx:if="{{jobFeedbackTarget.snapshot.redacted}}" class="notice">原岗位联系信息已清理，请根据本人实际到场记录反馈。</view><view wx:else>原工作地址：{{jobFeedbackTarget.snapshot.workAddress}}</view>
+ <view class="notice">请根据本人实际到场情况反馈，不填写他人的手机号、姓名等资料。反馈仅送后台核查，不会自动成为公开认证或评分。</view>
+ <picker range="{{['与原岗位地址一致','与原岗位地址不一致','工作地点发生变更']}}" value="{{jobFeedbackDraft.choice==='matched'?0:jobFeedbackDraft.choice==='different'?1:2}}" data-key="choice" bindchange="editJobFeedback" disabled="{{cloudBusy || jobFeedbackDraft.pending}}"><view class="field">地点情况：{{jobFeedbackDraft.choice==='matched'?'与原岗位地址一致':jobFeedbackDraft.choice==='different'?'与原岗位地址不一致':'工作地点发生变更'}} · 点击选择</view></picker>
+ <textarea maxlength="500" value="{{jobFeedbackDraft.note}}" data-key="note" bindinput="editJobFeedback" disabled="{{cloudBusy || jobFeedbackDraft.pending}}" placeholder="补充具体情况（不一致或变更时必填）"/>
+ <view class="field">本人实际到达过该岗位工作地点<switch checked="{{jobFeedbackAttended}}" bindchange="attestJobFeedback" disabled="{{cloudBusy || jobFeedbackDraft.pending}}"/></view>
+ <view wx:if="{{jobFeedbackError}}" class="notice">{{jobFeedbackError}}</view><button bindtap="submitJobFeedback" disabled="{{cloudBusy || jobFeedbackDraft.pending}}">提交核查</button><button bindtap="closeJobFeedback" disabled="{{cloudBusy}}">关闭并保留草稿</button>
+</view></view>

@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict'),{createHandler}=require('../cloudfunctions/campus'),memory=require('./helpers/doc-db').createDb(),{db,put,rows}=memory;
+const now=Date.now(),date=new Date(now+2*86400000+8*3600000).toISOString().slice(0,10);
+for(const id of ['owner','reader','foreign'])put('users',id,{name:'同学',school:id==='foreign'?'b':'a',verifiedAt:now,counts:{}});
+put('schools','a',{enabled:true});
+const base={authorId:'owner',school:'a',category:'找搭子',status:'published',time:now,onlyLocal:false,text:'正文不进入卡片',privateLost:{clue:'SECRET_CLUE',contact:'SECRET_PHONE'},structured:{type:'buddy',activity:'自习',date,time:'14:00',people:2,place:'图书馆',deadline:now+86400000}};
+put('posts','buddy',base);put('posts','private',{...base,onlyLocal:true});
+const call=id=>createHandler({database:()=>db,getWXContext:()=>({OPENID:id})}),owner=call('owner'),reader=call('reader'),foreign=call('foreign');
+const token=card=>new URL('https://example.test'+card.path).searchParams.get('source');
+(async()=>{
+ const prepared=await owner({action:'preparePostShare',postId:'buddy'});assert(prepared.ok);const t=token(prepared.data);assert.match(t,/^[a-f0-9]{64}$/);assert(!JSON.stringify(prepared).includes('SECRET_'));assert(!JSON.stringify(prepared).includes('正文'));
+ assert.equal(token((await owner({action:'preparePostShare',postId:'buddy'})).data),t);
+ await owner({action:'resolvePostShare',token:t,postId:'buddy'});assert.equal((await owner({action:'shareStats'})).data[0].uniqueOpens,0);
+ const opens=await Promise.all([1,2,3].map(()=>reader({action:'resolvePostShare',token:t,postId:'buddy'})));assert(opens.every(x=>x.ok));assert.equal((await owner({action:'shareStats'})).data[0].uniqueOpens,1);assert(memory.conflicts>0);
+ assert.equal((await reader({action:'resolvePostShare',token:t,postId:'wrong'})).code,'SHARE_UNAVAILABLE');
+ const join={action:'joinBuddy',postId:'buddy',requestId:'share_join_0001',revision:0,sourceToken:t};assert((await reader(join)).ok);assert((await reader(join)).ok);assert.equal((await owner({action:'shareStats'})).data[0].uniqueJoins,1);
+ assert.equal((await reader({action:'shareStats'})).data.length,0);assert.equal((await reader({action:'shareStats',admin:true})).code,'FORBIDDEN');
+ const privateCard=(await owner({action:'preparePostShare',postId:'private'})).data;assert.equal(privateCard.title,'本校同学分享了一条校园内容');assert(!privateCard.title.includes('自习'));assert.equal((await foreign({action:'resolvePostShare',token:token(privateCard)})).code,'SHARE_UNAVAILABLE');
+ put('posts','buddy',{...base,status:'hidden'});assert.equal((await reader({action:'resolvePostShare',token:t})).code,'SHARE_UNAVAILABLE');put('posts','buddy',base);
+ const stats=await owner({action:'shareStats'}),link=stats.data.find(x=>x.title.includes('自习'));assert(!JSON.stringify(stats).includes(t));assert(!JSON.stringify(stats).includes('inviterId'));
+ assert.equal((await reader({action:'revokePostShare',id:link.id})).code,'FORBIDDEN');assert((await owner({action:'revokePostShare',id:link.id})).ok);assert.equal((await reader({action:'resolvePostShare',token:t})).code,'SHARE_UNAVAILABLE');assert.equal((await owner({action:'preparePostShare',postId:'buddy'})).code,'SHARE_PAUSED');
+ const renewed=await owner({action:'preparePostShare',postId:'buddy',renew:true});assert(renewed.ok);assert.notEqual(token(renewed.data),t);assert.equal((await reader({action:'resolvePostShare',token:t})).code,'SHARE_UNAVAILABLE');
+ const fresh=token(renewed.data),entry=[...rows].find(([k,v])=>k.startsWith('shareLinks:')&&v.token===fresh),linkId=entry[0].slice('shareLinks:'.length);
+ put('shareLinks',linkId,{...entry[1],expiresAt:now-1});assert.equal((await reader({action:'resolvePostShare',token:fresh})).code,'SHARE_UNAVAILABLE');
+ put('users','reader',{name:'同学',school:'a',verifiedAt:now,blockedAuthors:[{authorId:'owner',ref:'a'.repeat(64)}]});assert.equal((await reader({action:'preparePostShare',postId:'buddy'})).code,'FORBIDDEN');
+ const stored=[...rows].filter(([k])=>k.startsWith('shareEvents:')).map(([,v])=>v);assert(stored.length);assert(stored.every(v=>!('userId'in v)&&!('contact'in v)));
+ console.log('分享后台检查通过：权限、私密卡片、事务去重、真实报名归因、自转发排除、撤销/更新及统计隔离（模拟数据库）。');
+})().catch(e=>{console.error(e);process.exit(1)});

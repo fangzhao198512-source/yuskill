@@ -1,0 +1,92 @@
+<block wx:if="{{cloudMain && tab==='food'}}">
+ <view class="page-title">同学推荐 · 校园美食</view><button wx:if="{{user.moderator}}" class="cloud-food-appeal-review-entry" disabled="{{cloudBusy}}" bindtap="openCloudFoodAppealQueue">美食申诉复核</button><button disabled="{{cloudBusy}}" bindtap="openCloudFoodCases">我的美食举报与处理</button><button wx:if="{{user.moderator}}" class="cloud-food-report-review-entry" disabled="{{cloudBusy}}" bindtap="openCloudFoodReportQueue">美食举报核查</button><button class="cloud-food-my-entry" disabled="{{cloudBusy}}" bindtap="openCloudFoodRecords">我的推荐与评价</button><button wx:if="{{user.moderator}}" class="cloud-food-review-entry" disabled="{{cloudBusy}}" bindtap="openCloudFoodQueue">美食审核工作台</button>
+ <view class="muted">用户推荐与评价，未核验消费；仅展示审核通过的内容。</view>
+ <input class="input" maxlength="100" placeholder="区域，例如学校北门" value="{{cloudFoodArea}}" bindinput="cloudFoodInput"/>
+ <picker range="{{foodBudgets}}" value="{{cloudFoodBudget}}" bindchange="cloudFoodBudgetChange"><view class="field">{{foodBudgets[cloudFoodBudget]}}</view></picker>
+ <view class="filters"><text class="filter" data-sort="rating" bindtap="cloudFoodSortChange">{{cloudFoodSort==='rating'?'✓ ':''}}评分优先</text><text class="filter" data-sort="price" bindtap="cloudFoodSortChange">{{cloudFoodSort==='price'?'✓ ':''}}人均从低到高</text></view>
+ <button class="cloud-food-filter" disabled="{{cloudBusy}}" bindtap="food">应用筛选／刷新</button>
+ <view class="panel" wx:for="{{foodStores}}" wx:key="id" data-id="{{item.id}}" bindtap="openFood"><view class="name">{{item.name}}</view><view>{{item.area}} · 人均约{{item.price}}元</view><view>{{item.reviewCount?item.rating+'分':'暂无评分'}} · {{item.reviewCount}}条用户评价</view></view>
+ <view wx:if="{{cloudFoodError}}" class="panel"><view>{{cloudFoodError}}</view><button disabled="{{cloudBusy}}" bindtap="retryCloudFood">重试当前批次</button></view>
+ <view wx:elif="{{cloudBusy && !cloudFoodLoaded}}" class="empty">正在读取推荐</view>
+ <view wx:elif="{{cloudFoodLoaded && !foodStores.length}}" class="empty">{{cloudFoodMore?'当前批次没有符合条件的推荐，可以继续查找。':'暂时没有符合条件的已审推荐。'}}</view>
+ <button wx:if="{{cloudFoodMore}}" disabled="{{cloudBusy}}" bindtap="moreCloudFood">继续查找更多推荐</button>
+ <button class="primary cloud-food-recommend" disabled="{{cloudBusy}}" bindtap="openCloudFoodRecommend">推荐好吃的店／继续推荐草稿</button>
+</block>
+<view wx:if="{{cloudMain && foodDetail}}" class="overlay"><view class="sheet">
+ <view class="section">{{foodDetail.name}}<text bindtap="closeFood">关闭</text></view><button size="mini" disabled="{{cloudBusy}}" bindtap="openCloudFoodReport">举报店铺信息</button>
+ <view>{{foodDetail.address}}</view><view wx:if="{{foodDetail.location}}"><map class="location-map" latitude="{{foodDetail.location.latitude}}" longitude="{{foodDetail.location.longitude}}" markers="{{foodDetail.mapMarkers}}" scale="16"/><button class="map-button" disabled="{{cloudBusy}}" bindtap="navigateCloudFood">查看地图位置／导航</button></view><view>参考人均 {{foodDetail.price}}元 · {{foodDetail.reviewCount?foodDetail.rating+'分':'暂无评分'}}</view>
+ <view class="muted small">{{foodDetail.reviewCount}}条已审用户评价，未核验消费。</view>
+ <button disabled="{{cloudBusy}}" bindtap="openCloudFoodReview">写评价／继续评价草稿</button>
+ <view wx:if="{{foodDetail.ownReview}}" class="panel">我的评价状态：{{foodDetail.ownReview.status==='pending'?'待审核':foodDetail.ownReview.status==='published'?'已公开':foodDetail.ownReview.status==='rejected'?'未通过':foodDetail.ownReview.status==='deleted'?'已撤回':'已隐藏'}}<view wx:if="{{foodDetail.ownReview.status==='pending' && foodDetail.ownReview.hasPublished}}">修改审核期间，原已审版本继续展示并计分。</view><view wx:if="{{foodDetail.ownReview.reviewReason}}">{{foodDetail.ownReview.reviewReason}}</view></view>
+ <view class="comment" wx:for="{{foodDetail.reviews}}" wx:key="id"><view>{{item.name}} · {{item.score}}分</view><view class="muted small">{{item.school}}</view><view>{{item.text}}</view><button size="mini" data-id="{{item.id}}" disabled="{{cloudBusy}}" bindtap="openCloudFoodReport">举报评价</button><button wx:if="{{item.imageRefs.length}}" size="mini" data-id="{{item.id}}" bindtap="previewCloudFoodPhotos">查看菜品／环境图片</button></view>
+ <view wx:if="{{cloudFoodDetailError}}">{{cloudFoodDetailError}}<button disabled="{{cloudBusy}}" bindtap="moreCloudFoodReviews">重试读取评价</button></view>
+ <button wx:elif="{{cloudFoodReviewsMore}}" disabled="{{cloudBusy}}" bindtap="moreCloudFoodReviews">继续读取评价</button>
+ <view wx:elif="{{cloudFoodReviewsPage>=0 && !foodDetail.reviews.length}}" class="empty">暂时没有可展示的已审评价。</view>
+</view></view>
+
+<view wx:if="{{cloudMain && cloudFoodCompose}}" class="overlay"><view class="sheet">
+ <view class="section">{{cloudFoodForm.storeId?'评价 · '+cloudFoodForm.storeName:'推荐一家好吃的店'}}<text bindtap="closeCloudFoodCompose">收起</text></view>
+ <view class="muted">{{cloudFoodFormSchool}} · 收起后可继续本机草稿</view>
+ <view class="muted small">{{cloudFoodDraftStatus}}</view>
+ <block wx:if="{{!cloudFoodForm.storeId}}"><view wx:if="{{cloudFoodForm.revision>0}}" class="notice">可修改后重新送审。店名或地址改变时作为新推荐提交，原未通过记录保留。</view>
+ <input class="input" maxlength="100" placeholder="店名" value="{{cloudFoodForm.name}}" data-key="name" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindinput="cloudFoodFormInput"/>
+ <input class="input" maxlength="100" placeholder="所在区域，例如学校北门" value="{{cloudFoodForm.area}}" data-key="area" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindinput="cloudFoodFormInput"/>
+ <input class="input" maxlength="200" placeholder="详细地址，含门牌／铺位" value="{{cloudFoodForm.address}}" data-key="address" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindinput="cloudFoodFormInput"/>
+ <button class="map-button" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindtap="chooseCloudFoodPoint">{{cloudFoodForm.location?'调整地图选点':'在地图上选点（选填）'}}</button><view wx:if="{{cloudFoodForm.location}}" class="muted small">已选：{{cloudFoodForm.location.name}} · {{cloudFoodForm.location.address}}<button size="mini" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindtap="removeCloudFoodPoint">移除地图选点</button></view><input class="input" type="digit" maxlength="30" placeholder="参考人均（元）" value="{{cloudFoodForm.price}}" data-key="price" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindinput="cloudFoodFormInput"/>
+ </block>
+ <picker range="{{['1分','2分','3分','4分','5分']}}" value="{{cloudFoodForm.score-1}}" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindchange="cloudFoodScoreChange"><view class="field">我的评分：{{cloudFoodForm.score}}分</view></picker>
+ <textarea maxlength="500" placeholder="具体用餐体验，1—500字" value="{{cloudFoodForm.text}}" data-key="text" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindinput="cloudFoodFormInput"/>
+ <view class="field">匿名评价<switch checked="{{cloudFoodForm.anonymous}}" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindchange="cloudFoodAnonymousChange"/></view>
+ <view class="muted small">菜品／环境图片选填，最多3张；每张原图不超过20MB，上传前自动压缩。</view>
+ <view wx:if="{{cloudFoodForm.retainedRefs.length}}">保留原评价的{{cloudFoodForm.retainedRefs.length}}张图片<button disabled="{{cloudBusy || cloudFoodForm.pending}}" size="mini" bindtap="removeCloudFoodRetained">移除原评价图片</button></view>
+ <view class="image-task" wx:for="{{cloudFoodForm.tasks}}" wx:key="id">
+ <image wx:if="{{item.src}}" class="post-image" src="{{item.src}}" mode="aspectFill"/>
+ <view>{{item.ref?'已上传并完成检测':item.uploadStatus==='preparing'?'正在压缩图片':item.uploadStatus==='uploading'?'正在上传与检测':item.status==='saving'?'正在保存到本机':item.status==='saved'?'已保存到本机，尚未上传':'本机保存失败'}}</view>
+ <view wx:if="{{item.error || item.uploadError}}">{{item.uploadError || item.error}}</view>
+ <button wx:if="{{item.status==='failed' || item.uploadStatus==='failed'}}" size="mini" data-id="{{item.id}}" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindtap="retryCloudFoodImage">重试图片</button>
+ <button size="mini" data-id="{{item.id}}" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindtap="removeCloudFoodImage">移除</button>
+ </view>
+ <button wx:if="{{cloudFoodForm.tasks.length+cloudFoodForm.retainedRefs.length<3}}" disabled="{{cloudBusy || cloudFoodForm.pending}}" bindtap="chooseCloudFoodImages">添加菜品／环境图片</button>
+ <view wx:if="{{cloudFoodForm.pending}}" class="notice">原提交已保存。结果未确认时保持原内容重试，不生成新请求。</view>
+ <view wx:if="{{cloudFoodComposeError}}" class="notice">{{cloudFoodComposeError}}</view>
+ <button wx:if="{{cloudFoodForm.pending.terminal}}" disabled="{{cloudBusy}}" bindtap="unlockCloudFoodForm">后台已拒绝本次提交，解锁修改</button>
+ <button wx:if="{{!cloudFoodForm.pending}}" disabled="{{cloudBusy}}" bindtap="discardCloudFoodForm">丢弃本机草稿</button><button class="primary cloud-food-submit" disabled="{{cloudBusy}}" bindtap="submitCloudFoodForm">{{cloudFoodForm.pending?'重试确认原提交':'提交审核'}}</button>
+ <view class="muted small">店铺与评价分别审核；同一账号对同一家店只计一次评分。修改待审时保留原已审评分。</view>
+</view></view>
+
+<block wx:if="{{cloudMain && (tab==='foodMine' || tab==='foodReview')}}">
+ <view class="panel" wx:if="{{cloudFoodOperations.length}}"><view class="section">待确认的处理</view><view class="muted small">确认原请求后再处理其他记录。未知结果不重复创建新请求。</view>
+ <view wx:for="{{cloudFoodOperations}}" wx:key="requestId"><view>{{item.action==='deleteFoodReview'?'撤回评价':item.decision==='published'?'审核通过':'审核不通过'}} · {{item.terminal?'后台明确拒绝':'结果待确认'}}</view><view wx:if="{{item.reason}}">{{item.reason}}</view><button disabled="{{cloudBusy}}" data-id="{{item.requestId}}" bindtap="retryCloudFoodOperation">确认原处理</button><button wx:if="{{item.terminal}}" disabled="{{cloudBusy}}" data-id="{{item.requestId}}" bindtap="clearRejectedCloudFoodOperation">清除已拒绝待办，重新核对</button></view>
+ </view>
+</block>
+<block wx:if="{{cloudMain && tab==='foodMine'}}">
+ <view class="page-title">我的美食推荐与评价</view><button class="cloud-food-appeal-my-entry" disabled="{{cloudBusy}}" bindtap="openCloudFoodAppeals">我的美食申诉与待办</button><button disabled="{{cloudBusy}}" bindtap="openCloudFoodCases">美食举报记录与处理待办</button>
+ <view class="filters"><button size="mini" data-kind="stores" disabled="{{cloudBusy}}" bindtap="openCloudFoodRecords">我的店铺推荐</button><button size="mini" data-kind="reviews" disabled="{{cloudBusy}}" bindtap="openCloudFoodRecords">我的评价</button></view>
+ <button disabled="{{cloudBusy}}" bindtap="openCloudFoodRecommend">继续店铺推荐草稿</button>
+ <view class="panel" wx:for="{{cloudFoodSavedReviews}}" wx:key="id"><view>{{item.name}} · {{item.pending?'原提交待确认':'本机草稿'}}</view><button disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="resumeCloudFoodReviewDraft">继续草稿／确认原提交</button></view>
+ <view class="panel" wx:for="{{cloudFoodRecords}}" wx:key="id">
+ <view class="section">{{cloudFoodRecordKind==='stores'?item.name:'我的评价 · '+item.pending.score+'分'}}</view>
+ <view>{{item.statusLabel}}</view><button wx:if="{{cloudFoodRecordKind==='stores'?(item.status==='hidden'||item.status==='rejected'):item.status==='rejected'}}" size="mini" disabled="{{cloudBusy}}" data-id="{{item.id}}" data-kind="submission" bindtap="openCloudFoodAppeal">申诉这次提交</button><button wx:if="{{cloudFoodRecordKind==='reviews' && item.canAppealPublication}}" size="mini" disabled="{{cloudBusy}}" data-id="{{item.id}}" data-kind="publication" bindtap="openCloudFoodAppeal">申诉被隐藏的公开版本</button><view wx:if="{{item.reviewReason}}">处理说明：{{item.reviewReason}}</view>
+ <block wx:if="{{cloudFoodRecordKind==='stores'}}"><view>{{item.area}} · {{item.address}}</view><view>参考人均 {{item.price}}元</view><button wx:if="{{item.status==='rejected'}}" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="editRejectedCloudFoodRecommendation">修改原推荐并重新提交</button></block>
+ <block wx:else><view>{{item.pending.text}}</view><view class="muted small" wx:if="{{item.hasPublished && item.status!=='published'}}">原已审版本仍公开并计分；这里展示的是最近提交的版本。</view><view wx:if="{{item.storeStatus!=='published'}}" class="muted small">所属店铺当前未公开，公开详情暂不可看。</view><button wx:if="{{item.status==='pending' && item.pending.imageRefs.length}}" size="mini" disabled="{{cloudBusy}}" data-own="true" data-id="{{item.id}}" bindtap="previewCloudFoodPendingPhotos">查看本人待审图片</button><button wx:if="{{item.status!=='deleted'}}" size="mini" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="withdrawCloudFoodReview">撤回评价</button></block>
+ <button wx:if="{{cloudFoodRecordKind==='stores'?item.status==='published':item.storeStatus==='published'}}" size="mini" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="openCloudFoodRecordDetail">查看公开详情</button>
+ </view>
+ <view wx:if="{{cloudFoodRecordError}}" class="notice">{{cloudFoodRecordError}}<button disabled="{{cloudBusy}}" bindtap="moreCloudFoodRecords">重试当前批次</button></view>
+ <view wx:elif="{{cloudFoodRecordLoaded && !cloudFoodRecords.length}}" class="empty">当前还没有这类提交记录。</view>
+ <button wx:if="{{cloudFoodRecordMore}}" disabled="{{cloudBusy}}" bindtap="moreCloudFoodRecords">继续读取记录</button>
+</block>
+<block wx:if="{{cloudMain && tab==='foodReview'}}">
+ <view class="page-title">美食推荐与评价审核</view><view class="muted small">仅服务端授权管理员可读取。店铺和评价分别审核；未经核验不标注认证消费。</view>
+ <view class="filters"><button class="cloud-food-queue-stores" size="mini" data-collection="foodStores" disabled="{{cloudBusy}}" bindtap="openCloudFoodQueue">待审店铺推荐</button><button class="cloud-food-queue-reviews" size="mini" data-collection="foodReviews" disabled="{{cloudBusy}}" bindtap="openCloudFoodQueue">待审评价</button></view>
+ <button disabled="{{cloudBusy}}" bindtap="refreshCloudFoodQueue">刷新审核队列</button>
+ <view class="panel" wx:for="{{cloudFoodQueue}}" wx:key="id" data-id="{{item.id}}" bindtap="selectCloudFoodReview"><view>{{cloudFoodQueueCollection==='foodStores'?item.name:item.pending.score+'分 · '+item.pending.text}}</view><view class="muted small">点击核对本次提交</view></view>
+ <view wx:if="{{cloudFoodQueueError}}" class="notice">{{cloudFoodQueueError}}</view><view wx:elif="{{cloudFoodQueueLoaded && !cloudFoodQueue.length}}" class="empty">当前没有这类待审内容。</view>
+ <view wx:if="{{cloudFoodReviewSelection}}" class="panel">
+ <view class="section">核对本次提交</view>
+ <block wx:if="{{cloudFoodReviewSelection.collection==='foodStores'}}"><view>{{cloudFoodReviewSelection.name}}</view><view>{{cloudFoodReviewSelection.area}} · {{cloudFoodReviewSelection.address}}</view><view>参考人均 {{cloudFoodReviewSelection.price}}元</view></block>
+ <block wx:else><view class="section">{{cloudFoodReviewSelection.parentStore.name}}</view><view>{{cloudFoodReviewSelection.parentStore.address}}</view><view wx:if="{{cloudFoodReviewSelection.parentStore.status!=='published'}}" class="notice">店铺尚未公开，需先处理店铺推荐后再批准评价。</view><view>{{cloudFoodReviewSelection.pending.score}}分 · {{cloudFoodReviewSelection.name}}</view><view>{{cloudFoodReviewSelection.pending.text}}</view><view class="muted small" wx:if="{{cloudFoodReviewSelection.hasPublished}}">存在旧公开版本，本次批准才替换评分。</view><button wx:if="{{cloudFoodReviewSelection.pending.imageRefs.length}}" disabled="{{cloudBusy}}" bindtap="previewCloudFoodPendingPhotos">查看本次待审图片</button></block>
+ <textarea maxlength="300" value="{{cloudFoodReviewReason}}" disabled="{{cloudBusy || cloudFoodOperations.length}}" placeholder="审核说明，会通知提交者；不写私密举报线索" bindinput="cloudFoodReviewReasonInput"/>
+ <view>我已核对文字、地址及本次图片<switch checked="{{cloudFoodReviewConfirmed}}" disabled="{{cloudBusy || cloudFoodOperations.length}}" bindchange="cloudFoodReviewConfirm"/></view>
+ <button disabled="{{cloudBusy || cloudFoodOperations.length}}" data-decision="published" bindtap="decideCloudFoodReview">通过本次提交</button><button disabled="{{cloudBusy || cloudFoodOperations.length}}" data-decision="rejected" bindtap="decideCloudFoodReview">不通过本次提交</button>
+ </view>
+</block>

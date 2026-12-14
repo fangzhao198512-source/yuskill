@@ -1,0 +1,17 @@
+<view class="cf-page">
+ <view class="cf-title">学校目录反馈</view><view class="cf-muted">帮助核对学校、校区及专业信息。请勿填写学生名单、证件或其他人的联系方式。反馈不会自动修改目录或创建班级。</view>
+ <button wx:if="{{moderator}}" bindtap="switchMode" disabled="{{busy||pending}}">{{review?'返回我的反馈':'审核目录反馈'}}</button>
+ <view wx:if="{{error}}" class="cf-error">{{error}}</view><view wx:if="{{hint}}" class="cf-muted">{{hint}}</view>
+ <view wx:if="{{pending}}" class="cf-card"><view>原请求待确认；请保持内容不变并重试。</view><button wx:if="{{!pending.terminal}}" bindtap="retry" disabled="{{busy}}">确认原请求结果</button><button wx:else bindtap="clearRejected" disabled="{{busy}}">清除已拒绝请求并刷新</button></view>
+ <view wx:if="{{!review}}" class="cf-card">
+  <input placeholder="学校或校区名称" maxlength="100" value="{{form.campus}}" data-key="campus" bindinput="edit" disabled="{{busy||pending}}"/>
+  <picker range="{{types}}" bindchange="pick" disabled="{{busy||pending}}"><view class="cf-field">反馈类型：{{form.type}} ▾</view></picker>
+  <textarea placeholder="描述错误、缺失及建议（最多500字）" maxlength="500" value="{{form.note}}" data-key="note" bindinput="edit" disabled="{{busy||pending}}"/>
+  <input placeholder="官网链接，https开头（选填）" maxlength="300" value="{{form.sourceUrl}}" data-key="sourceUrl" bindinput="edit" disabled="{{busy||pending}}"/>
+  <button bindtap="submit" disabled="{{busy||pending}}">提交核实反馈</button>
+ </view>
+ <view class="cf-heading">{{review?'待核实与处理记录':'我的反馈'}}</view><button bindtap="refresh" disabled="{{busy}}">刷新</button>
+ <view wx:for="{{rows}}" wx:key="id" class="cf-card"><view>{{item.campus}} · {{item.type}}</view><view class="cf-field">{{item.note}}</view><view class="cf-muted">{{item.status==='pending'?'待核实':item.status==='checking'?'核实中':item.status==='resolved'?'已处理':'不采纳'}} · {{item.resolution||'尚无核实结果'}}</view><text selectable="true" wx:if="{{item.sourceUrl}}" class="cf-muted">参考链接（未自动采信）：{{item.sourceUrl}}</text><button wx:if="{{review&&(item.status==='pending'||item.status==='checking')}}" data-id="{{item.id}}" bindtap="select" disabled="{{busy||pending}}">核实这条反馈</button></view>
+ <view wx:if="{{loaded&&!rows.length}}" class="cf-muted">暂无反馈记录。</view><button wx:if="{{more}}" bindtap="more" disabled="{{busy}}">加载更多</button>
+ <view wx:if="{{selected}}" class="cf-card"><view>正在核实：{{selected.campus}}</view><textarea placeholder="填写核实依据和处理结果" maxlength="500" value="{{resolution}}" bindinput="reason" disabled="{{busy||pending}}"/><switch checked="{{confirmed}}" bindchange="confirm" disabled="{{busy||pending}}"/><text>确认已核对本条反馈和处理说明</text><button bindtap="review" data-status="checking" disabled="{{busy||pending}}">记录为核实中</button><button bindtap="review" data-status="resolved" disabled="{{busy||pending}}">记录处理结果</button><button bindtap="review" data-status="dismissed" disabled="{{busy||pending}}">记录为不采纳</button></view>
+</view>

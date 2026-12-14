@@ -1,0 +1,21 @@
+<block wx:if="{{cloudMain && tab==='jobs'}}">
+ <view class="page-title">实习与兼职</view><view class="muted">{{cloudJobSchoolLabel}} · 学生免费浏览，不开放求职发帖。</view>
+ <view class="filters"><text class="filter {{cloudJobType==='all'?'active':''}}" data-type="all" bindtap="filterCloudJobs">全部</text><text class="filter {{cloudJobType==='internship'?'active':''}}" data-type="internship" bindtap="filterCloudJobs">实习</text><text class="filter {{cloudJobType==='parttime'?'active':''}}" data-type="parttime" bindtap="filterCloudJobs">兼职</text></view>
+ <button disabled="{{cloudBusy}}" bindtap="openCloudJobs">刷新岗位</button>
+ <view class="panel" wx:for="{{cloudJobRows}}" wx:key="id" data-id="{{item.id}}" bindtap="openCloudJobDetail"><view class="section">{{item.title}} · {{item.jobType==='parttime'?'兼职':'实习'}}</view><view class="school-label">{{item.recruiterLabel}} · {{item.subject.displayName}}</view><view>{{item.salary}}</view><view>{{item.workAddress}}</view><view class="muted small">{{item.workTime}} · 招聘{{item.people}}人</view><view class="muted small">招聘截止（北京时间）：{{item.deadlineLabel}}</view></view>
+ <view class="notice" wx:if="{{cloudJobError}}">{{cloudJobError}}<button disabled="{{cloudBusy}}" bindtap="retryCloudJobs">重试当前批次</button></view>
+ <view class="empty" wx:elif="{{cloudJobLoaded && !cloudJobRows.length}}">{{cloudJobMore?'当前批次没有符合条件的岗位，可以继续查找。':'暂时没有符合条件的已审岗位。'}}</view>
+ <button wx:if="{{cloudJobMore}}" disabled="{{cloudBusy}}" bindtap="moreCloudJobs">继续查找更多岗位</button>
+</block>
+<view wx:if="{{cloudMain && cloudJobDetail}}" class="overlay"><view class="sheet">
+ <view class="section">{{cloudJobDetail.title}}<text bindtap="closeCloudJobDetail">关闭</text></view><button wx:if="{{user.moderator}}" disabled="{{cloudBusy}}" bindtap="managePublicJob">审核管理这条岗位</button><view class="school-label">校外招聘者 · {{cloudJobDetail.subject.displayName}}</view>
+ <view>绑定主体：{{cloudJobDetail.subject.legalName}}</view><view>企业／门店地址：{{cloudJobDetail.subject.address}}</view><view>实际工作地址：{{cloudJobDetail.workAddress}}</view>
+ <view wx:if="{{cloudJobDetail.location}}"><map class="location-map" latitude="{{cloudJobDetail.location.latitude}}" longitude="{{cloudJobDetail.location.longitude}}" markers="{{cloudJobDetail.mapMarkers}}" scale="16"/><button class="map-button" disabled="{{cloudBusy}}" bindtap="navigateCloudJob">查看工作地点／导航</button></view>
+ <view class="section">工作安排</view><view>{{cloudJobDetail.salary}}</view><view>{{cloudJobDetail.workTime}} · {{cloudJobDetail.term}}</view><view>开始（北京时间）：{{cloudJobDetail.startLabel}}</view><view>结束（北京时间）：{{cloudJobDetail.endLabel}}</view><view>招聘截止：{{cloudJobDetail.deadlineLabel}} · {{cloudJobDetail.people}}人</view><view>{{cloudJobDetail.text}}</view>
+ <view class="section">实际用工与结算</view><view>实际用工方：{{cloudJobDetail.employer}}</view><view>招聘关系：{{cloudJobDetail.employmentRelationship}}</view><view>付款结算：{{cloudJobDetail.payer}}</view><view>试岗计薪：{{cloudJobDetail.trial}}</view><view>取消结算：{{cloudJobDetail.cancel}}</view>
+ <button bindtap="openJobReportForm" disabled="{{cloudBusy}}">举报这条岗位</button><view class="section">岗位公开联系方式</view><text selectable="true">{{cloudJobDetail.contact}}</text>
+ <view class="notice">保存个人意向不等于录用，不预占名额，不向招聘方自动发送个人资料。</view>
+ <view wx:if="{{jobIntentError}}" class="notice">{{jobIntentError}}</view>
+ <block wx:if="{{jobIntentState}}"><view>{{jobIntentState.canCancel?'已保存个人意向':jobIntentState.intent?'个人意向已取消':'尚未保存个人意向'}}</view><button wx:if="{{jobIntentState.canRecord}}" disabled="{{cloudBusy || jobIntentPending}}" bindtap="changeJobIntent" data-action="record">保存本人接活意向</button><button wx:if="{{jobIntentState.canCancel}}" disabled="{{cloudBusy || jobIntentPending}}" bindtap="changeJobIntent" data-action="cancel">取消个人意向</button></block>
+ <view class="muted small">保存意向需要有效学校归属且岗位仍在招聘。工作地点反馈请从我的接活记录提交。</view>
+</view></view>

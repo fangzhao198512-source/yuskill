@@ -1,0 +1,18 @@
+const config=require('../../config'),drafts=require('../../utils/cloud-draft');
+const terminal=new Set(['INVALID','BANNED','FORBIDDEN','STALE_PROFILE','NICKNAME_LIMIT','NICKNAME_REVIEW_REQUIRED','CONTENT_BLOCKED','CONTENT_UNAVAILABLE','ACCOUNT_CLOSING','ACCOUNT_CLOSED','ACCOUNT_UNAVAILABLE']);
+Page({data:{busy:false,error:'',profile:null,formName:'',pending:null,hint:'',needsRefresh:false},
+ async request(action,args={}){const r=(await wx.cloud.callFunction({name:config.cloudFunction,data:{...args,action}})).result;if(!r?.ok)throw Object.assign(Error(r?.message||'暂时无法处理，请重试'),{code:r?.code});return r},
+ async run(fn){if(this.data.busy)return;this.setData({busy:true,error:''});try{await fn()}catch(e){if(!this.disposed)this.setData({error:e.message||'暂时无法连接服务'})}finally{if(!this.disposed)this.setData({busy:false})}},
+ onLoad(){this.disposed=false;return this.run(async()=>{const r=await this.request('login');if(this.disposed)return;const ref=r.data.accountRef;if(!/^[a-f0-9]{64}$/.test(ref||''))throw Error('无法确认当前微信身份');this.key='campus-profile-draft-v1:'+config.cloudEnv+':'+ref;const d=wx.getStorageSync(this.key)||{};if(d.version&&d.version!==1||d.pending&&(typeof d.pending.payload!=='string'||d.pending.payload.length>1000||!/^[A-Za-z0-9_-]{8,100}$/.test(d.pending.id||'')))throw Error('昵称待确认请求不可读，请保留本机数据');this.setData({profile:r.data,formName:typeof d.formName==='string'?d.formName.slice(0,20):r.data.name,pending:d.pending||null})})},
+ persist(d){wx.setStorageSync(this.key,{version:1,...d});this.setData(d)},
+ editName(e){if(this.data.busy||this.data.pending||!this.key)return;try{this.persist({formName:(e.detail.value||'').slice(0,20),pending:null});this.setData({hint:'昵称草稿已保存到本机'})}catch(e){this.setData({error:'昵称草稿保存失败，请检查本机存储，尚未提交',formName:this.data.formName})}},
+ async refreshProfile(){const r=await this.request('profile');if(!this.disposed)this.setData({profile:{...this.data.profile,...r.data},needsRefresh:false})},
+ refresh(){if(!this.key)return this.onLoad();return this.run(()=>this.refreshProfile())},
+ async send(p){try{await this.request('updateNickname',{...JSON.parse(p.payload),requestId:p.id})}catch(e){if(this.disposed)return;if(terminal.has(e.code))this.persist({formName:this.data.formName,pending:{...p,terminal:true}});throw e}if(this.disposed)return;this.persist({formName:this.data.formName,pending:null});this.setData({needsRefresh:true,hint:'昵称修改已确认，正在读取最新资料'});try{await this.refreshProfile();if(this.disposed)return;this.persist({formName:this.data.profile.name,pending:null});this.setData({hint:'已确认后台最新昵称'})}catch(e){if(!this.disposed)this.setData({error:'修改已确认，但最新资料暂未读取，请刷新后再修改'})}this.getOpenerEventChannel?.()?.emit('profileUpdated')},
+ saveName(){return this.run(async()=>{if(!this.key||!this.data.profile)throw Error('请先读取本人资料');if(this.data.pending)throw Error('请先确认原昵称请求');if(this.data.needsRefresh)throw Error('请先刷新最新资料');const name=this.data.formName.trim();if(!name||name.length>20)throw Error('请填写1—20字符昵称');const p=drafts.pending(null,{name,revision:this.data.profile.nicknameRevision||0},'nickname');this.persist({formName:this.data.formName,pending:p});await this.send(p)})},
+ retry(){return this.run(async()=>{if(this.data.pending&&!this.data.pending.terminal)await this.send(this.data.pending)})},
+ clearRejected(){return this.run(async()=>{if(!this.data.pending?.terminal)return;this.persist({formName:this.data.formName,pending:null});this.setData({needsRefresh:true});await this.refreshProfile();this.setData({hint:'已读取最新资料，请重新核对草稿后再提交'})})},
+ openPrivacy(){wx.navigateTo({url:'/pages/privacy/index'})},
+ onUnload(){this.disposed=true},
+ onShareAppMessage(){return {title:'校园生活交流',path:'/pages/index/index?backend=cloud',imageUrl:'/assets/share-campus-v2.png'}}
+});

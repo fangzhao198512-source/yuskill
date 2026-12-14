@@ -1,0 +1,8 @@
+const base=require('./cloud-draft'),limits={legalName:100,displayName:100,address:200,registrationNumber:40,contactName:40,contact:100,relationship:200,note:500};
+const str=(v,n)=>typeof v==='string'&&v.length<=n?v:'';
+function clean(v={}){const f=v.form||{},form={type:f.type==='company'?'company':'store',consent:f.consent===true};for(const [key,n] of Object.entries(limits))form[key]=str(f[key],n);const notes={};if(Object.keys(v.notes||{}).length>40)throw Error('招聘核查草稿过多，请先处理已有内容');for(const [id,n] of Object.entries(v.notes||{})){if(!/^[a-f0-9]{64}$/.test(id))throw Error('招聘核查草稿标识无效');notes[id]={reason:str(n.reason,300),facts:str(n.facts,500),amount:str(n.amount,3)}}let pending=null;if(v.pending){const p=v.pending;if(!['applyRecruiter','reviewRecruiter','grantRecruiterCredits'].includes(p.action)||!/^[A-Za-z0-9_-]{8,100}$/.test(p.id||'')||typeof p.payload!=='string'||p.payload.length>4000)throw Error('招聘待确认请求损坏，请保留本机数据');pending={id:p.id,action:p.action,payload:p.payload,label:str(p.label,120),terminal:p.terminal===true}}return {form,notes,pending}}
+exports.clean=clean;exports.limits=limits;
+exports.key=scope=>{if(typeof scope!=='string'||!/^campus-cloud-main-draft-v1:[A-Za-z0-9_-]{1,100}:[a-f0-9]{64}$/.test(scope))throw Error('请先连接微信身份');return scope+':recruiter-v1'};
+exports.load=(wx,key)=>{const v=wx.getStorageSync(key);if(v&&v.version!==1)throw Error('招聘草稿版本暂不支持，请保留本机数据');return clean(v||{})};
+exports.save=(wx,key,value)=>wx.setStorageSync(key,{version:1,...clean(value),savedAt:Date.now()});
+exports.request=(action,payload)=>({...base.pending(null,payload,'recruiter'),action,terminal:false});

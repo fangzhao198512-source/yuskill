@@ -1,0 +1,50 @@
+const drafts=require('./cloud-food-draft'),pictures=require('./cloud-image-draft'),uploads=require('./cloud-image-upload');
+const terminal=new Set(['FOOD_EXISTS','FOOD_REVIEW_PENDING','STALE_FOOD','FOOD_QUOTA','INVALID','FORBIDDEN','BANNED','CONTENT_BLOCKED','CONTENT_UNAVAILABLE']);
+const invoke=(name,args,active)=>require('./privacy-api').invoke(wx,name,args,active);
+module.exports.install=function(page){
+ const load=page.onLoad,unload=page.onUnload;
+ page.onLoad=function(options){this.foodComposeEpoch=(this.foodComposeEpoch||0)+1;this.foodDraftKey=null;this.foodDrafts=null;this.setData({cloudFoodCompose:false,cloudFoodForm:null,cloudFoodDraftStatus:'',cloudFoodComposeError:''});return load.call(this,options)};
+ page.ensureCloudFoodDraft=function(){const key=drafts.key(this.cloudDraftScope);if(this.foodDraftKey===key)return;const value=drafts.load(wx,key);this.foodDraftKey=key;this.foodDrafts=value};
+ page.foodFormValue=function(){if(!this.foodDrafts)return null;return this.foodComposeId?this.foodDrafts.reviews[this.foodComposeId]:this.foodDrafts.recommendation};
+ page.commitCloudFoodDraft=function(value){try{drafts.save(wx,this.foodDraftKey,value);this.foodDrafts=value;this.setData({cloudFoodForm:this.foodFormValue()||null,cloudFoodDraftStatus:'草稿已保存到本机'});return true}catch{this.setData({cloudFoodDraftStatus:'草稿保存失败，请勿退出'});throw Error('美食草稿无法保存，请检查本机存储后重试')}};
+ page.updateCloudFoodForm=function(next){const value=this.foodComposeId?{...this.foodDrafts,reviews:{...this.foodDrafts.reviews,[this.foodComposeId]:next}}:{...this.foodDrafts,recommendation:next};return this.commitCloudFoodDraft(value)};
+ page.setupCloudFoodImages=function(){
+  const epoch=++this.foodComposeEpoch,key=this.foodDraftKey,id=this.foodComposeId,session=this.cloudSession;
+  const active=()=>!this.cloudDisposed&&epoch===this.foodComposeEpoch&&key===this.foodDraftKey&&id===this.foodComposeId&&session===this.cloudSession&&this.data.cloudFoodCompose;
+  const getTasks=()=>active()?this.foodFormValue().tasks:[];
+  const update=(task,changes)=>{if(!active())return false;try{const f=this.foodFormValue();this.updateCloudFoodForm({...f,tasks:f.tasks.map(t=>t.id===task?{...t,...changes}:t)});return true}catch(e){this.setData({cloudFoodComposeError:e.message});return false}};
+  this.foodLocalImages=pictures.createImages(wx,{getTasks,active,update});this.foodRemoteImages=uploads.createUploader(wx,{getTasks,active,update,request:(action,args)=>this.cloudRequest(action,args)});
+ };
+ page.openCloudFoodRecommend=function(){return this.cloudRun(async()=>{this.saveDraft(true);this.ensureCloudFoodDraft();this.foodComposeId='';let f=this.foodFormValue();if(!f.school){const school=this.cloudSession.snapshot().currentSchool;if(!school)throw Error('请先选择开放校园');this.updateCloudFoodForm({...f,school})}this.setData({cloudFoodCompose:true,cloudFoodComposeError:'',cloudFoodForm:this.foodFormValue(),cloudFoodFormSchool:this.cloudSchoolName(this.foodFormValue().school)});this.setupCloudFoodImages()})};
+ page.openCloudFoodReview=function(){return this.cloudRun(async()=>{const d=this.data.foodDetail;if(!d)return;this.ensureCloudFoodDraft();this.foodComposeId=d.id;
+  if(!this.foodDrafts.reviews[d.id]){const own=d.ownReview;if(own&&own.status==='pending')throw Error('你的评价仍在审核，请等待处理结果');const p=own&&own.pending||{};this.updateCloudFoodForm(drafts.form({school:d.school,storeId:d.id,storeName:d.name,revision:own&&own.revision||0,score:p.score,text:p.text,anonymous:p.anonymous,retainedRefs:own&&own.status!=='deleted'?p.imageRefs:[]}))}
+  this.setData({cloudFoodCompose:true,cloudFoodComposeError:'',cloudFoodForm:this.foodFormValue(),cloudFoodFormSchool:this.cloudSchoolName(d.school)});this.setupCloudFoodImages();
+ })};
+ page.closeCloudFoodCompose=function(){if(this.data.cloudBusy)return;this.foodComposeEpoch++;this.setData({cloudFoodCompose:false,cloudFoodComposeError:''})};
+ page.cloudFoodFormInput=function(e){const f=this.foodFormValue(),key=e.currentTarget.dataset.key;if(!f||f.pending||!['name','area','address','price','text'].includes(key))return;try{this.updateCloudFoodForm({...f,[key]:e.detail.value,...(key==='address'&&e.detail.value!==f.address?{location:null}:{})})}catch(err){this.setData({cloudFoodComposeError:err.message})}};
+ page.cloudFoodScoreChange=function(e){const f=this.foodFormValue(),n=Number(e.detail.value)+1;if(!f||f.pending||!Number.isInteger(n)||n<1||n>5)return;try{this.updateCloudFoodForm({...f,score:n})}catch(err){this.setData({cloudFoodComposeError:err.message})}};
+ page.cloudFoodAnonymousChange=function(e){const f=this.foodFormValue();if(!f||f.pending)return;try{this.updateCloudFoodForm({...f,anonymous:!!e.detail.value})}catch(err){this.setData({cloudFoodComposeError:err.message})}};
+ page.chooseCloudFoodImages=function(){return this.cloudRun(async()=>{const f=this.foodFormValue();if(!f||f.pending)return;const count=3-f.tasks.length-f.retainedRefs.length;if(count<=0)throw Error('最多添加3张图片');const epoch=this.foodComposeEpoch,r=await invoke('chooseMedia',{count,mediaType:['image'],sourceType:['album','camera'],sizeType:['original']},()=>!this.cloudDisposed&&epoch===this.foodComposeEpoch);if(this.cloudDisposed||epoch!==this.foodComposeEpoch)return;const tasks=(r.tempFiles||[]).slice(0,count).map((x,i)=>({id:'foodimg_'+Date.now()+'_'+i+'_'+Math.random().toString(36).slice(2),tempPath:x.tempFilePath,src:'',status:'saving',progress:0}));if(!tasks.length)return;this.updateCloudFoodForm({...f,tasks:[...f.tasks,...tasks]});await Promise.all(tasks.map(t=>this.foodLocalImages.save(t.id)))})};
+ page.retryCloudFoodImage=function(e){return this.cloudRun(async()=>{const f=this.foodFormValue();if(!f||f.pending)return;const id=e.currentTarget.dataset.id,t=f.tasks.find(x=>x.id===id);if(!t)return;if(t.status!=='saved')await this.foodLocalImages.save(id);if(this.foodFormValue().tasks.find(x=>x.id===id)?.status==='saved')await this.foodRemoteImages.upload(id)})};
+ page.removeCloudFoodImage=function(e){if(this.data.cloudBusy)return;const f=this.foodFormValue();if(!f||f.pending)return;try{this.updateCloudFoodForm({...f,tasks:f.tasks.filter(x=>x.id!==e.currentTarget.dataset.id)})}catch(err){this.setData({cloudFoodComposeError:err.message})}};
+ page.removeCloudFoodRetained=function(){if(this.data.cloudBusy)return;const f=this.foodFormValue();if(!f||f.pending)return;try{this.updateCloudFoodForm({...f,retainedRefs:[]})}catch(err){this.setData({cloudFoodComposeError:err.message})}};
+ page.discardCloudFoodForm=function(){return this.cloudRun(async()=>{const f=this.foodFormValue();if(!f||f.pending)throw Error('提交结果尚未确认，不能丢弃原请求');if(!await this.confirmCloud('丢弃这份本机草稿？','仅清除尚未提交的草稿，已提交的记录和评价保持原状态。'))return;if(this.foodComposeId){const reviews={...this.foodDrafts.reviews};delete reviews[this.foodComposeId];this.commitCloudFoodDraft({...this.foodDrafts,reviews})}else this.commitCloudFoodDraft({...this.foodDrafts,recommendation:drafts.form()});this.foodComposeEpoch++;this.setData({cloudFoodCompose:false,cloudFoodForm:null})})};
+ page.unlockCloudFoodForm=function(){return this.cloudRun(async()=>{const f=this.foodFormValue();if(!f?.pending?.terminal)return;let revision=f.revision;if(this.foodComposeId){const r=await this.cloudRequest('foodDetail',{id:this.foodComposeId});if(r.data.ownReview?.status==='pending')throw Error('你的评价仍在审核，暂不能重新编辑');revision=r.data.ownReview?.revision||0}this.updateCloudFoodForm({...f,revision,pending:null});this.setData({cloudFoodComposeError:''})})};
+ page.submitCloudFoodForm=function(){return this.cloudRun(async()=>{
+  this.setData({cloudFoodComposeError:''});const epoch=this.foodComposeEpoch,id=this.foodComposeId,key=this.foodDraftKey;
+  const active=()=>!this.cloudDisposed&&epoch===this.foodComposeEpoch&&key===this.foodDraftKey&&id===this.foodComposeId;
+  try{let f=this.foodFormValue();if(!f)return;
+   if(!f.pending){if(!f.text.trim()||f.text.trim().length>500)throw Error('请填写1—500字真实用餐体验');if(!id&&(!f.name.trim()||!f.area.trim()||!f.address.trim()||!Number.isFinite(Number(f.price))||Number(f.price)<=0||Number(f.price)>10000||Math.round(Number(f.price)*100)<1))throw Error('请填写店名、区域、详细地址及有效人均消费');if(f.tasks.some(t=>t.status!=='saved'))throw Error('请先重试保存失败的图片，或移除后再提交');if(f.retainedRefs.length+f.tasks.length>3)throw Error('最多添加3张图片');
+    const refs=[...f.retainedRefs];for(const t of f.tasks)refs.push(await this.foodRemoteImages.upload(t.id));if(!active())return;f=this.foodFormValue();
+    const norm=x=>x.trim().normalize('NFKC').toLocaleLowerCase(),changedIdentity=!id&&f.revision>0&&(norm(f.name)!==norm(f.originalName||f.name)||norm(f.address)!==norm(f.originalAddress||f.address));const action=id?'rateFood':'recommendFood',payload={score:f.score,text:f.text.trim(),anonymous:f.anonymous,images:refs,revision:changedIdentity?0:f.revision,...(id?{storeId:id}:{school:f.school,name:f.name.trim(),area:f.area.trim(),address:f.address.trim(),price:Number(f.price),...(f.location?{location:f.location}:{})})};
+    this.updateCloudFoodForm({...f,pending:drafts.request(action,payload)});f=this.foodFormValue();
+   }
+   const pending=f.pending;await this.cloudRequest(pending.action,{...JSON.parse(pending.payload),requestId:pending.id});if(!active())return;
+   if(id){const reviews={...this.foodDrafts.reviews};delete reviews[id];this.commitCloudFoodDraft({...this.foodDrafts,reviews})}else this.commitCloudFoodDraft({...this.foodDrafts,recommendation:drafts.form()});
+   this.foodComposeEpoch++;this.setData({cloudFoodCompose:false,cloudFoodForm:null});this.toast('已提交审核，审核通过前不改变公开评分');
+   if(id&&this.data.foodDetail&&this.data.foodDetail.id===id)try{await this.loadCloudFoodDetail(id)}catch{this.setData({foodDetail:null,cloudError:'评价已提交，暂未能刷新详情，请稍后重新打开'})}
+  }catch(e){if(!active())return;const f=this.foodFormValue();if(f&&f.pending&&terminal.has(e.code))this.updateCloudFoodForm({...f,pending:{...f.pending,terminal:true}});this.setData({cloudFoodComposeError:e.message||'提交结果未确认，请保持原内容重试'})}
+ })};
+ page.onUnload=function(){this.foodComposeEpoch++;if(unload)return unload.call(this)};
+ return page;
+};

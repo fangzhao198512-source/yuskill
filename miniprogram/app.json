@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/cloud-lab/index",
+    "pages/privacy/index",
+    "pages/account/index",
+    "pages/settings/index",
+    "pages/community-food/index",
+    "pages/catalog-feedback/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "校内说说",
+    "navigationBarBackgroundColor": "#f6f5ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f5ef"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于你主动选择活动、失物或店铺等公开地点"
+    }
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation"
+  ],
+  "style": "v2"
+}

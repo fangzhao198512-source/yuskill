@@ -1,0 +1,28 @@
+<block wx:if="{{cloudMain && (tab==='foodAppeals' || tab==='foodAppealReview')}}">
+ <view class="page-title">{{tab==='foodAppeals'?'我的美食申诉':'美食申诉复核'}}</view>
+ <button disabled="{{cloudBusy}}" bindtap="refreshCloudFoodAppeals">刷新记录</button>
+ <button wx:if="{{tab==='foodAppeals' && cloudFoodAppealForm.id}}" disabled="{{cloudBusy}}" bindtap="resumeCloudFoodAppeal">继续申诉草稿／确认原提交</button>
+ <button disabled="{{cloudBusy}}" bindtap="openCloudFoodRecords">返回我的美食记录与其他待办</button>
+ <view wx:if="{{cloudFoodAppealError}}" class="notice">{{cloudFoodAppealError}}</view>
+ <view class="panel" wx:for="{{cloudFoodAppealOperations}}" wx:key="id"><view>{{item.action==='appealFood'?'申诉提交':'申诉复核'}} · {{item.terminal?'后台明确拒绝':'结果未确认'}}</view><view>{{item.target.reason}}</view><button disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="retryCloudFoodAppealOperation">确认原请求</button><button wx:if="{{item.terminal}}" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="clearRejectedCloudFoodAppeal">清除已拒绝待办，重新核对</button></view>
+ <view class="panel" wx:for="{{cloudFoodAppealRows}}" wx:key="id"><view class="section">{{item.snapshot.name}} · {{item.kind==='publication'?'被隐藏的公开版本':'未通过／隐藏的提交'}}</view><view>申诉说明：{{item.reason}}</view><view>{{item.status==='pending'?'等待人工复核':item.decision==='restore'?'已复核并恢复对应版本':'已复核，维持原处理'}}</view><view wx:if="{{item.resolution}}">复核说明：{{item.resolution}}</view><button wx:if="{{tab==='foodAppealReview'}}" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="selectCloudFoodAppeal">核对申诉版本与说明</button></view>
+ <view class="empty" wx:if="{{cloudFoodAppealLoaded && !cloudFoodAppealRows.length}}">当前没有这类申诉记录。</view>
+ <button wx:if="{{cloudFoodAppealMore || cloudFoodAppealError}}" disabled="{{cloudBusy}}" bindtap="moreCloudFoodAppeals">{{cloudFoodAppealError?'重试当前批次':'继续读取记录'}}</button>
+ <view class="panel" wx:if="{{tab==='foodAppealReview' && cloudFoodAppealSelection}}">
+ <view class="section">申诉对应版本</view><view>{{cloudFoodAppealSelection.snapshot.name}} · {{cloudFoodAppealSelection.snapshot.address}}</view><view>{{cloudFoodAppealSelection.snapshot.text}}</view><view wx:if="{{cloudFoodAppealSelection.snapshot.score}}">{{cloudFoodAppealSelection.snapshot.score}}分</view><view>原处理说明：{{cloudFoodAppealSelection.snapshot.reviewReason}}</view><view>申诉说明：{{cloudFoodAppealSelection.reason}}</view>
+ <view class="notice" wx:if="{{cloudFoodAppealSelection.stale}}">内容或审核状态已变化，不能用这份旧申诉恢复新版本。</view>
+ <view class="muted small">{{cloudFoodAppealSelection.kind==='publication'?'恢复原公开版本会保留仍待审的新稿；评分只计一次。':'恢复对应提交前，后台会复核版本、内容安全、学校及店铺状态。'}}</view>
+ <button wx:if="{{cloudFoodAppealSelection.snapshot.imageRefs.length}}" disabled="{{cloudBusy}}" bindtap="previewCloudFoodAppealImages">查看申诉对应图片</button>
+ <textarea maxlength="300" value="{{cloudFoodAppealReason}}" placeholder="复核说明，会通知申诉者；不写私密举报线索" disabled="{{cloudBusy || cloudFoodAppealOperations.length}}" bindinput="cloudFoodAppealReviewInput"/>
+ <view>已核对申诉版本、文字和图片<switch checked="{{cloudFoodAppealConfirmed}}" disabled="{{cloudBusy || cloudFoodAppealOperations.length}}" bindchange="confirmCloudFoodAppeal"/></view>
+ <button disabled="{{cloudBusy || cloudFoodAppealOperations.length || cloudFoodAppealSelection.stale}}" data-decision="restore" bindtap="reviewCloudFoodAppeal">恢复对应版本并结案</button><button disabled="{{cloudBusy || cloudFoodAppealOperations.length}}" data-decision="uphold" bindtap="reviewCloudFoodAppeal">说明维持原处理并结案</button>
+ </view>
+</block>
+<view wx:if="{{cloudMain && cloudFoodAppealOpen}}" class="overlay"><view class="sheet">
+ <view class="section">申诉 · {{cloudFoodAppealForm.title}}<text bindtap="closeCloudFoodAppeal">收起</text></view>
+ <view class="notice">{{cloudFoodAppealForm.kind==='publication'?'申诉被隐藏的原公开版本，不会直接公开待审修改稿。':'申诉当前未通过或隐藏的提交，不会因提交申诉自动恢复内容。'}}</view>
+ <view class="muted small">说明自动保存到本机，请补充具体事实。</view>
+ <textarea maxlength="500" value="{{cloudFoodAppealForm.reason}}" placeholder="1—500字申诉说明与补充事实" disabled="{{cloudBusy || cloudFoodAppealForm.pending}}" bindinput="cloudFoodAppealInput"/>
+ <view wx:if="{{cloudFoodAppealError}}" class="notice">{{cloudFoodAppealError}}</view><view wx:if="{{cloudFoodAppealForm.pending}}" class="notice">原提交已保存，结果未知时保持原说明重试。</view>
+ <button class="primary" disabled="{{cloudBusy}}" bindtap="submitCloudFoodAppeal">{{cloudFoodAppealForm.pending?'确认原提交':'提交申诉'}}</button><button disabled="{{cloudBusy}}" bindtap="openCloudFoodAppeals">查看本人申诉与处理待办</button>
+</view></view>

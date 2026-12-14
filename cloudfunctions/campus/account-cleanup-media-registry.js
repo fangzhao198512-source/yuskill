@@ -1,0 +1,17 @@
+// Internal-only registered-path cleanup. A positive deletion receipt does not
+// prove that an earlier in-flight upload cannot subsequently recreate the path.
+const crypto=require('node:crypto'),{optional,lock}=require('./account-cleanup-context'),{validateFiles}=require('./account-cleanup-files'),{idFor}=require('./media-registry');
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+function registeredPath(row,id,uid,authority){
+ if(row.userId!==uid||!/^[a-f0-9]{64}$/.test(row.ref||'')||!/^[a-f0-9]{64}$/.test(row.contentHash||'')||id!==idFor(uid,row.ref,row.contentHash)||typeof row.cloudPath!=='string'||!['pending','ready','cleanupPending','cleanupChecked'].includes(row.status))throw Error('CLEANUP_STORAGE_SCOPE_INVALID');
+ const base='campus-media/'+hash(uid)+'/'+row.ref+'-'+row.contentHash;if(![base+'.png',base+'.jpg'].includes(row.cloudPath))throw Error('CLEANUP_STORAGE_SCOPE_INVALID');
+ const fileID='cloud://'+authority+'/'+row.cloudPath;validateFiles([fileID],uid,authority);if((row.status==='ready'&&typeof row.fileID!=='string')||(row.fileID!==undefined&&row.fileID!==fileID))throw Error('CLEANUP_STORAGE_SCOPE_INVALID');return fileID;
+}
+exports.remove=async function(raw,cloud,{closureId,generation,id},{authority},now=Date.now()){
+ if(!/^[a-f0-9]{64}$/.test(closureId||'')||!Number.isInteger(generation)||generation<1||!/^[a-f0-9]{64}$/.test(id||'')||typeof cloud?.deleteFile!=='function'||!Number.isSafeInteger(now)||now<0)throw Error('INVALID');
+ const leaseId=crypto.randomUUID();const claim=await raw.runTransaction(async tx=>{const {closure}=await lock(tx,closureId,generation),row=await optional(tx,'mediaFiles',id);if(!row)return {missing:true};const fileID=registeredPath(row,id,closure.userId,authority);if(row.cleanupReceipt&&(!Number.isSafeInteger(row.cleanupReceipt.successfulReceipts)||row.cleanupReceipt.successfulReceipts<0))throw Error('CLEANUP_REFERENCE_FORMAT_INVALID');if(row.cleanupMarker&&(row.cleanupMarker.closureId!==closureId||row.cleanupMarker.generation!==generation))throw Error('STALE_ACCOUNT_CLOSURE');if(row.cleanupFileLease?.until>now)return {busy:true};await tx.collection('mediaFiles').doc(id).update({data:{status:'cleanupPending',cleanupMarker:{closureId,generation,time:now},cleanupFileLease:{id:leaseId,until:now+60000,fileID}}});return {fileID}});
+ if(claim.missing||claim.busy)return {...claim,complete:false,inFlightSettled:false,prefixSweepDone:false};
+ const response=await cloud.deleteFile({fileList:[claim.fileID]});if(!Array.isArray(response?.fileList))throw Error('CLEANUP_STORAGE_UNCONFIRMED');const matching=response.fileList.filter(x=>x?.fileID===claim.fileID),confirmed=matching.length===1&&matching[0].status===0;
+ return raw.runTransaction(async tx=>{const {closure}=await lock(tx,closureId,generation),row=await optional(tx,'mediaFiles',id);if(!row||row.cleanupMarker?.closureId!==closureId||row.cleanupMarker.generation!==generation||row.cleanupFileLease?.id!==leaseId||row.cleanupFileLease.fileID!==claim.fileID||registeredPath(row,id,closure.userId,authority)!==claim.fileID)throw Error('CLEANUP_FILE_LEASE_CHANGED');await tx.collection('mediaFiles').doc(id).update({data:{status:confirmed?'cleanupChecked':'cleanupPending',cleanupFileLease:null,cleanupReceipt:{lastCheckedAt:now,confirmed,successfulReceipts:(row.cleanupReceipt?.successfulReceipts||0)+(confirmed?1:0)}}});return {registeredPathChecked:confirmed,needsRetry:!confirmed,complete:false,inFlightSettled:false,prefixSweepDone:false}});
+};
+exports.registeredPath=registeredPath;

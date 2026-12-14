@@ -1,0 +1,37 @@
+const m=require('./food-model'),media=require('./media');
+const sameReview=(a,b)=>m.reviewContent(a)===m.reviewContent(b)&&a.name===b.name&&a.authorSchool===b.authorSchool&&a.revision===b.revision&&media.fingerprint(a.images||[])===media.fingerprint(b.images||[]);
+const view=a=>({id:a._id,collection:a.collection,targetId:a.targetId,storeId:a.storeId,kind:a.kind,reason:a.reason,snapshot:a.snapshot,status:a.status,decision:a.decision||'',resolution:a.resolution||'',time:a.time,resolvedAt:a.resolvedAt||0});
+module.exports.handle=async function(e,c){
+ if(!['appealFood','foodAppealMine','foodAppealQueue','reviewFoodAppeal','foodAppealImages'].includes(e.action))return null;
+ const {cloud,db,uid,now,get,optional,clean,admin}=c;
+ const notify=(tx,userId,key,text,storeId)=>tx.collection('messages').doc(m.hash('food-appeal-notice:'+userId+':'+key)).set({data:{userId,text,foodStoreId:storeId,foodAppeal:true,time:now,read:false}});
+ async function target(tx,collection,id){if(!['foodStores','foodReviews'].includes(collection))throw Error('INVALID');const row=await optional(tx,collection,id);if(!row)throw Error('FORBIDDEN');const store=collection==='foodStores'?row:await get(tx,'foodStores',row.storeId);return {row,store}}
+ if(e.action==='foodAppealMine'||e.action==='foodAppealQueue'){
+  const page=e.page===undefined?0:e.page;if(!Number.isInteger(page)||page<0||page>10000)throw Error('INVALID');const queue=e.action==='foodAppealQueue';if(queue)await admin(uid);const r=await db.collection('foodAppeals').where(queue?{status:'pending'}:{authorId:uid}).orderBy('time',queue?'asc':'desc').orderBy('_id',queue?'asc':'desc').skip(page*30).limit(31).get();return {ok:true,data:await Promise.all(r.data.slice(0,30).map(async a=>{const result=view(a);if(queue){const row=await optional(db,a.collection,a.targetId),store=await optional(db,'foodStores',a.storeId);result.current={status:row?.status||'missing',storeStatus:store?.status||'missing',revision:row?.revision||0,moderationRevision:row?.moderationRevision||0,hasPublished:!!row?.hasPublished};result.stale=!row||row.revision!==a.snapshot.revision||(row.moderationRevision||0)!==a.snapshot.moderationRevision||row.status==='deleted'}return result})),hasMore:r.data.length>30,page};
+ }
+ if(e.action==='foodAppealImages'){
+  await admin(uid);const a=await get(db,'foodAppeals',clean(e.id,100)),images=a.content?.images||[];if(!images.length)return {ok:true,data:[]};const r=await cloud.getTempFileURL({fileList:images.map(x=>({fileID:x.fileID,maxAge:300}))});return {ok:true,data:images.map(x=>{const signed=r.fileList?.find(v=>v.fileID===x.fileID);if(!signed||Number(signed.status)!==0||!signed.tempFileURL?.startsWith('https://'))throw Error('CONTENT_UNAVAILABLE');return {ref:x.ref,url:signed.tempFileURL}})};
+ }
+ if(e.action==='appealFood'){
+  const collection=e.collection,id=clean(e.id,100),kind=e.kind||'submission',reason=clean(e.reason,500),revision=e.revision,moderationRevision=e.moderationRevision;if(!['submission','publication'].includes(kind)||!Number.isInteger(revision)||revision<1||!Number.isInteger(moderationRevision)||moderationRevision<0)throw Error('INVALID');const key=m.hash('food-appeal:'+uid+':'+collection+':'+id+':'+kind+':'+revision+':'+moderationRevision);
+  return db.runTransaction(async tx=>{const {row,store}=await target(tx,collection,id);if(row.authorId!==uid)throw Error('FORBIDDEN');const old=await optional(tx,'foodAppeals',key);if(old)return {ok:true,id:key,status:old.status};if(row.revision!==revision||(row.moderationRevision||0)!==moderationRevision||row.status==='deleted')throw Error('STALE_FOOD');let content;
+   if(collection==='foodStores'){if(kind!=='submission'||!['hidden','rejected'].includes(row.status))throw Error('INVALID');content={school:row.school,name:row.name,area:row.area,address:row.address,priceCents:row.priceCents,location:row.location||null,safety:row.safety}}
+   else if(kind==='publication'){if(row.hasPublished||!row.published)throw Error('INVALID');content=row.published}else{if(row.status!=='rejected'||!row.pending)throw Error('INVALID');content={...row.pending,revision:row.revision}}
+   const snapshot={name:store.name,address:store.address,text:content.text||'',score:content.score||null,imageRefs:(content.images||[]).map(x=>x.ref),reviewReason:row.reviewReason||'',revision,moderationRevision,publicationRevision:kind==='publication'?content.revision:0};
+   await tx.collection('foodAppeals').doc(key).set({data:{authorId:uid,collection,targetId:id,storeId:store._id,kind,reason,content,snapshot,status:'pending',time:now}});await notify(tx,uid,key,'美食申诉已提交，复核前不自动恢复公开内容或评分。',store._id);return {ok:true,id:key,status:'pending'};
+  });
+ }
+ await admin(uid);const id=clean(e.id,100),reason=clean(e.reason,300),requestId=clean(e.requestId,100),decision=e.decision;if(!/^[A-Za-z0-9_-]{8,100}$/.test(requestId)||!['restore','uphold'].includes(decision))throw Error('INVALID');if(decision==='restore'&&e.confirmed!==true)throw Error('CLASS_CONFIRM_REQUIRED');const ledgerId=m.hash('food-submit:'+uid+':'+requestId),fingerprint=m.hash(JSON.stringify({id,reason,decision}));
+ return db.runTransaction(async tx=>{const prior=await optional(tx,'foodSubmissions',ledgerId);if(prior){if(prior.action!==e.action||prior.payloadHash!==fingerprint)throw Error('INVALID');return {ok:true}}const a=await get(tx,'foodAppeals',id);if(a.status!=='pending')throw Error('STALE_FOOD');const {row,store}=await target(tx,a.collection,a.targetId);
+  if(decision==='restore'){
+   if(row.status==='deleted'||row.revision!==a.snapshot.revision||(row.moderationRevision||0)!==a.snapshot.moderationRevision)throw Error('STALE_FOOD');const school=await optional(tx,'schools',store.school);if(!school?.enabled)throw Error('FORBIDDEN');
+   if(a.collection==='foodStores'){if(!['hidden','rejected'].includes(row.status))throw Error('STALE_FOOD');if(!m.safe(row.safety,m.storeContent(row))||m.storeContent(row)!==m.storeContent(a.content))throw Error('CONTENT_UNAVAILABLE');await tx.collection('foodStores').doc(row._id).update({data:{status:'published',reviewReason:reason,reviewedAt:now,moderationRevision:(row.moderationRevision||0)+1}})}
+   else{if(store.status!=='published')throw Error('FORBIDDEN');let restored,status;
+    if(a.kind==='publication'){if(row.hasPublished||row.published?.revision!==a.snapshot.publicationRevision)throw Error('STALE_FOOD');restored=row.published;status=row.status==='hidden'?'published':row.status}
+    else{if(row.status!=='rejected'||!row.pending)throw Error('STALE_FOOD');restored={...row.pending,revision:row.revision};status='published'}
+    if(!m.reviewSafe(restored)||!sameReview(restored,a.content))throw Error('CONTENT_UNAVAILABLE');await m.adjust(tx,store,row.hasPublished?row.published.score:0,restored.score);await tx.collection('foodReviews').doc(row._id).update({data:{status,hasPublished:true,published:restored,publishedAt:now,reviewReason:reason,reviewedAt:now,moderationRevision:(row.moderationRevision||0)+1}});
+   }
+  }
+  await tx.collection('foodAppeals').doc(id).update({data:{status:'resolved',decision,resolution:reason,resolvedAt:now}});await tx.collection('foodSubmissions').doc(ledgerId).set({data:{userId:uid,action:e.action,payloadHash:fingerprint,time:now}});await tx.collection('audit').doc(ledgerId).set({data:{actorId:uid,action:e.action,targetId:id,collection:a.collection,decision,reason,time:now}});await notify(tx,a.authorId,id,'你的美食申诉已复核：'+reason,a.storeId);return {ok:true};
+ });
+};

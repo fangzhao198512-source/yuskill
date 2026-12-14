@@ -1,0 +1,26 @@
+<block wx:if="{{cloudMain && (tab==='foodReports' || tab==='foodReportReview')}}">
+ <view class="page-title">{{tab==='foodReports'?'我的美食举报与处理':'美食举报核查'}}</view><button disabled="{{cloudBusy}}" bindtap="refreshCloudFoodCases">刷新记录</button>
+ <button wx:if="{{tab==='foodReports' && cloudFoodReportForm.id}}" disabled="{{cloudBusy}}" bindtap="resumeCloudFoodReport">继续本机举报草稿／确认原提交</button>
+ <button disabled="{{cloudBusy}}" bindtap="openCloudFoodRecords">返回我的美食记录与其他待办</button>
+ <view class="notice" wx:if="{{cloudFoodCaseError}}">{{cloudFoodCaseError}}</view>
+ <view class="panel" wx:for="{{cloudFoodCaseOperations}}" wx:key="id"><view>{{item.action==='reportFood'?'举报提交':'举报处理'}} · {{item.terminal?'后台明确拒绝':'结果未确认'}}</view><view>{{item.target.reason}}</view><button disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="retryCloudFoodCaseOperation">确认原请求</button><button wx:if="{{item.terminal}}" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="clearRejectedCloudFoodCase">清除已拒绝待办，重新核对</button></view>
+ <view class="panel" wx:for="{{cloudFoodCaseRows}}" wx:key="id"><view class="section">{{item.snapshot.name}} · {{item.collection==='foodStores'?'店铺信息':'用户评价'}}</view><view>{{item.reason}}</view><view>{{item.status==='pending'?'待人工核查':item.decision==='hide'?'已处理并隐藏对应内容':'已处理，未采取隐藏'}}</view><view wx:if="{{item.resolution}}">处理说明：{{item.resolution}}</view><button wx:if="{{tab==='foodReportReview'}}" disabled="{{cloudBusy}}" data-id="{{item.id}}" bindtap="selectCloudFoodCase">查看被举报版本与线索</button></view>
+ <view class="empty" wx:if="{{cloudFoodCaseLoaded && !cloudFoodCaseRows.length}}">当前没有这类举报记录。</view>
+ <button wx:if="{{cloudFoodCaseMore || cloudFoodCaseError}}" disabled="{{cloudBusy}}" bindtap="moreCloudFoodCases">{{cloudFoodCaseError?'重试当前批次':'继续读取记录'}}</button>
+ <view class="panel" wx:if="{{tab==='foodReportReview' && cloudFoodCaseSelection}}">
+ <view class="section">被举报时的公开内容</view><view>{{cloudFoodCaseSelection.snapshot.name}} · {{cloudFoodCaseSelection.snapshot.address}}</view><view>{{cloudFoodCaseSelection.snapshot.text}}</view><view wx:if="{{cloudFoodCaseSelection.snapshot.score}}">{{cloudFoodCaseSelection.snapshot.score}}分</view><view>举报说明：{{cloudFoodCaseSelection.reason}}</view>
+ <view class="muted small">当前店铺状态：{{cloudFoodCaseSelection.current.storeStatus}}；当前内容状态：{{cloudFoodCaseSelection.current.status}}。隐藏时后台会重新核对被举报版本，旧举报不能直接隐藏新版本。</view>
+ <button wx:if="{{cloudFoodCaseSelection.snapshot.imageRefs.length}}" disabled="{{cloudBusy}}" bindtap="previewCloudFoodCaseImages">查看被举报版本图片</button>
+ <textarea maxlength="300" placeholder="处理说明，会通知双方；不写举报人身份或私密线索" value="{{cloudFoodCaseReason}}" disabled="{{cloudBusy || cloudFoodCaseOperations.length}}" bindinput="cloudFoodCaseReasonInput"/>
+ <view>我已核查被举报版本与相关线索<switch checked="{{cloudFoodCaseConfirmed}}" disabled="{{cloudBusy || cloudFoodCaseOperations.length}}" bindchange="confirmCloudFoodCase"/></view>
+ <button disabled="{{cloudBusy || cloudFoodCaseOperations.length}}" data-decision="hide" bindtap="reviewCloudFoodCase">隐藏对应公开内容并结案</button><button disabled="{{cloudBusy || cloudFoodCaseOperations.length}}" data-decision="dismiss" bindtap="reviewCloudFoodCase">说明不采取隐藏并结案</button>
+ </view>
+</block>
+<view wx:if="{{cloudMain && cloudFoodReportOpen}}" class="overlay"><view class="sheet">
+ <view class="section">举报 · {{cloudFoodReportForm.title}}<text bindtap="closeCloudFoodReport">收起</text></view><view class="muted small">说明自动保存到本机；请提供具体问题和可核查线索。</view>
+ <textarea maxlength="500" value="{{cloudFoodReportForm.reason}}" placeholder="1—500字举报原因与补充线索" disabled="{{cloudBusy || cloudFoodReportForm.pending}}" bindinput="cloudFoodReportReasonInput"/>
+ <view wx:if="{{cloudFoodCaseError}}" class="notice">{{cloudFoodCaseError}}</view>
+ <view wx:if="{{cloudFoodReportForm.pending}}" class="notice">原提交已保存，结果未知时保持原说明重试。</view>
+ <button class="primary" disabled="{{cloudBusy}}" bindtap="submitCloudFoodReport">{{cloudFoodReportForm.pending?'确认原提交':'提交举报'}}</button>
+ <button disabled="{{cloudBusy}}" bindtap="openCloudFoodCases">查看本人举报与处理待办</button>
+</view></view>

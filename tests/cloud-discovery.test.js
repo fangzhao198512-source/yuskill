@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{createHandler}=require('../cloudfunctions/campus'),{publicText}=require('../cloudfunctions/campus/discovery'),{db,put}=require('./helpers/doc-db').createDb();
+for(const id of ['local','foreign'])put('users',id,{name:'同学',school:id==='local'?'a':'b',blockedAuthors:[{authorId:'blocked',ref:'b'.repeat(64)}]});put('schools','a',{enabled:true});const call=id=>createHandler({database:()=>db,getWXContext:()=>({OPENID:id})}),local=call('local'),foreign=call('foreign');
+const base={school:'a',status:'published',onlyLocal:false,authorId:'owner',text:'校园问答',category:'校园互助',time:1,privateLost:{clue:'PRIVATE_CLUE',contact:'PRIVATE_CONTACT'}};
+(async()=>{
+for(let i=0;i<210;i++)put('posts','p'+i,{...base,time:1000-i,text:i<150?'普通内容':'食堂营业问答'});
+put('posts','local',{...base,onlyLocal:true,text:'食堂营业问答',time:2000});put('posts','hidden',{...base,status:'hidden',text:'食堂营业问答',time:2001});put('posts','blocked',{...base,authorId:'blocked',text:'食堂营业问答',time:2002});
+let offset=0,ids=new Set(),iterations=0;do{const r=await local({action:'searchPosts',school:'a',query:'食堂营业',offset});assert(r.ok);assert(r.scanned<=100);assert(r.data.length<=30);for(const p of r.data){assert(!ids.has(p.id));ids.add(p.id);assert(!JSON.stringify(p).includes('PRIVATE_'))}assert(r.nextOffset>offset||!r.hasMore);offset=r.nextOffset;iterations++;if(!r.hasMore)break;assert(iterations<10)}while(true);assert.equal(ids.size,61);assert(ids.has('p209'));assert(!ids.has('hidden'));assert(!ids.has('blocked'));
+assert(!(await foreign({action:'searchPosts',school:'a',query:'食堂营业'})).data.some(p=>p.id==='local'));assert.equal((await local({action:'searchPosts',school:'a',query:'PRIVATE_CLUE'})).data.length,0);assert.equal((await local({action:'searchPosts',school:'a',query:'',offset:0})).code,'INVALID');assert.equal((await local({action:'searchPosts',school:'a',query:'问答',offset:-1})).code,'INVALID');
+assert(!publicText({...base,authorId:'PRIVATE_AUTHOR',name:'PRIVATE_NAME'}).includes('private'));put('schools','a',{enabled:false});assert.equal((await local({action:'searchPosts',school:'a',query:'问答'})).code,'FORBIDDEN');
+console.log('搜索后台检查通过：超出首页范围的结果、空匹配批次继续扫描、静态分页、仅本校/隐藏/屏蔽隔离、只搜公开正文及安排不搜姓名/私密线索（模拟数据库）。');
+})().catch(e=>{console.error(e);process.exit(1)});

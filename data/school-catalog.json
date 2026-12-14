@@ -1,0 +1,1440 @@
+{
+  "checkedAt": "2026-11-11",
+  "scope": "章丘试点第三批，7个校区；非完整高校或专业目录",
+  "campuses": [
+    {
+      "id": "sdufe-zq",
+      "school": "山东财经大学",
+      "campus": "章丘校区",
+      "label": "山东财经大学 · 章丘校区",
+      "aliases": [
+        "圣井校区"
+      ],
+      "address": "济南市章丘区经十东路18602号",
+      "source": "https://www.sdufe.edu.cn/xyfw/xydt/zqxq.htm",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "待逐年核实"
+    },
+    {
+      "id": "qlnu-zq",
+      "school": "齐鲁师范学院",
+      "campus": "章丘校区",
+      "label": "齐鲁师范学院 · 章丘校区",
+      "aliases": [],
+      "address": "山东省济南市章丘区文博路2号",
+      "source": "https://zsb.qlnu.edu.cn/info/1051/8321.htm",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "待逐年核实"
+    },
+    {
+      "id": "suet-zq",
+      "school": "山东工程职业技术大学",
+      "campus": "主校区（章丘）",
+      "label": "山东工程职业技术大学 · 主校区（章丘）",
+      "aliases": [],
+      "address": "济南市经十东路6196号",
+      "source": "https://www.suet.edu.cn/info/1004/6620.htm",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "待逐年核实",
+      "addressSource": "https://www.suet.edu.cn/admission/info/1020/1585.htm"
+    },
+    {
+      "id": "qlit-jinan",
+      "school": "齐鲁理工学院",
+      "campus": "济南校区",
+      "label": "齐鲁理工学院 · 济南校区",
+      "aliases": [],
+      "address": "济南市经十东路3028号",
+      "source": "https://www.qlit.edu.cn/xygk/xyjj/",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "待逐年核实"
+    },
+    {
+      "id": "sdpc-mingshui",
+      "school": "山东警察学院",
+      "campus": "明水校区",
+      "label": "山东警察学院 · 明水校区",
+      "aliases": [],
+      "address": "济南市章丘区章莱路2555号",
+      "source": "https://www.sdpc.edu.cn/info/1101/18837.htm",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "2026招生章程明确学生在明水校区就读；其他年级不作推断"
+    },
+    {
+      "id": "sdsfjy-zq",
+      "school": "山东司法警官职业学院",
+      "campus": "章丘校区",
+      "label": "山东司法警官职业学院 · 章丘校区",
+      "aliases": [],
+      "address": "济南市章丘区章莱路3555号",
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "多校区办学；专业与年级对应校区待核实"
+    },
+    {
+      "id": "sdcmc-zq",
+      "school": "山东传媒职业学院",
+      "campus": "章丘校区",
+      "label": "山东传媒职业学院 · 章丘校区",
+      "aliases": [],
+      "address": "济南市章丘区经十东路8678号",
+      "source": "https://zs.sdcmc.edu.cn/424587/2026/05/39856.html",
+      "checkedAt": "2026-11-11",
+      "status": "official-campus",
+      "majorsComplete": false,
+      "campusMajorMapping": "已逐项核对2026夏季高考山东省计划的校区栏；其他年份及合作培养地点另核"
+    }
+  ],
+  "majors": [
+    {
+      "id": "sdufe-080901",
+      "schoolId": "sdufe",
+      "name": "计算机科学与技术",
+      "code": "080901",
+      "college": "计算机与人工智能学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://cs.sdufe.edu.cn/xygk/xyjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdufe-080906",
+      "schoolId": "sdufe",
+      "name": "数字媒体技术",
+      "code": "080906",
+      "college": "计算机与人工智能学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://cs.sdufe.edu.cn/xygk/xyjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdufe-080717T",
+      "schoolId": "sdufe",
+      "name": "人工智能",
+      "code": "080717T",
+      "college": "计算机与人工智能学院",
+      "level": "本科",
+      "firstIntakeYear": 2020,
+      "source": "https://cs.sdufe.edu.cn/xygk/xyjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-it-0",
+      "schoolId": "qlnu",
+      "name": "计算机科学与技术",
+      "code": null,
+      "college": "信息科学与工程学院（人工智能学院）",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://isen.qlnu.edu.cn/xkjs/xkjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-it-1",
+      "schoolId": "qlnu",
+      "name": "网络空间安全",
+      "code": null,
+      "college": "信息科学与工程学院（人工智能学院）",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://isen.qlnu.edu.cn/xkjs/xkjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-it-2",
+      "schoolId": "qlnu",
+      "name": "人工智能",
+      "code": null,
+      "college": "信息科学与工程学院（人工智能学院）",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://isen.qlnu.edu.cn/xkjs/xkjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-it-3",
+      "schoolId": "qlnu",
+      "name": "物联网工程",
+      "code": null,
+      "college": "信息科学与工程学院（人工智能学院）",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://isen.qlnu.edu.cn/xkjs/xkjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-it-4",
+      "schoolId": "qlnu",
+      "name": "计算机应用技术",
+      "code": null,
+      "college": "信息科学与工程学院（人工智能学院）",
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://isen.qlnu.edu.cn/xkjs/xkjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-it-5",
+      "schoolId": "qlnu",
+      "name": "计算机网络技术",
+      "code": null,
+      "college": "信息科学与工程学院（人工智能学院）",
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://isen.qlnu.edu.cn/xkjs/xkjj.htm",
+      "sourceYear": null,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-new2026-0",
+      "schoolId": "qlnu",
+      "name": "生物育种技术",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": 2026,
+      "source": "https://zsb.qlnu.edu.cn/info/1091/8481.htm",
+      "sourceYear": 2026,
+      "verification": "2026年新增专业介绍已核对；学院及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlnu-new2026-1",
+      "schoolId": "qlnu",
+      "name": "知识产权",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": 2026,
+      "source": "https://zsb.qlnu.edu.cn/info/1091/8481.htm",
+      "sourceYear": 2026,
+      "verification": "2026年新增专业介绍已核对；学院及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-business-0",
+      "schoolId": "suet",
+      "name": "电子商务",
+      "code": null,
+      "college": "商学院",
+      "level": "职业本科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1013/1539.htm",
+      "sourceYear": 2024,
+      "verification": "2024官网学院介绍；当前年级、学院归属及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-business-1",
+      "schoolId": "suet",
+      "name": "市场营销",
+      "code": null,
+      "college": "商学院",
+      "level": "职业本科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1013/1539.htm",
+      "sourceYear": 2024,
+      "verification": "2024官网学院介绍；当前年级、学院归属及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-business-2",
+      "schoolId": "suet",
+      "name": "企业数字化管理",
+      "code": null,
+      "college": "商学院",
+      "level": "职业本科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1013/1539.htm",
+      "sourceYear": 2024,
+      "verification": "2024官网学院介绍；当前年级、学院归属及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-art-0",
+      "schoolId": "suet",
+      "name": "数字媒体艺术",
+      "code": null,
+      "college": "现代艺术学院（2024资料）",
+      "level": "职业本科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1013/1538.htm",
+      "sourceYear": 2024,
+      "verification": "2024官网学院介绍；学院名称可能调整，当前归属及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-art-1",
+      "schoolId": "suet",
+      "name": "环境艺术设计",
+      "code": null,
+      "college": "现代艺术学院（2024资料）",
+      "level": "职业本科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1013/1538.htm",
+      "sourceYear": 2024,
+      "verification": "2024官网学院介绍；学院名称可能调整，当前归属及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-art-2",
+      "schoolId": "suet",
+      "name": "视觉传达设计",
+      "code": null,
+      "college": "现代艺术学院（2024资料）",
+      "level": "职业本科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1013/1538.htm",
+      "sourceYear": 2024,
+      "verification": "2024官网学院介绍；学院名称可能调整，当前归属及校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-440301",
+      "schoolId": "suet",
+      "name": "建筑工程技术",
+      "code": "440301",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-520504",
+      "schoolId": "suet",
+      "name": "口腔医学技术",
+      "code": "520504",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-510202",
+      "schoolId": "suet",
+      "name": "计算机网络技术",
+      "code": "510202",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-530701",
+      "schoolId": "suet",
+      "name": "电子商务",
+      "code": "530701",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-530302",
+      "schoolId": "suet",
+      "name": "大数据与会计",
+      "code": "530302",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-520802",
+      "schoolId": "suet",
+      "name": "婴幼儿托育服务与管理",
+      "code": "520802",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "suet-zk-460301",
+      "schoolId": "suet",
+      "name": "机电一体化技术",
+      "code": "460301",
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.suet.edu.cn/admission/info/1020/1585.htm",
+      "sourceYear": 2025,
+      "verification": "2025官网单招专业目录；非2026计划，学院与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-0",
+      "schoolId": "qlit",
+      "name": "计算机科学与技术",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-1",
+      "schoolId": "qlit",
+      "name": "人工智能",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-2",
+      "schoolId": "qlit",
+      "name": "数据科学与大数据技术",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-3",
+      "schoolId": "qlit",
+      "name": "电子信息工程",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-4",
+      "schoolId": "qlit",
+      "name": "通信工程",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-5",
+      "schoolId": "qlit",
+      "name": "软件工程",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-6",
+      "schoolId": "qlit",
+      "name": "集成电路与集成系统",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "qlit-it-zk",
+      "schoolId": "qlit",
+      "name": "计算机应用技术",
+      "code": null,
+      "college": "计算机与信息工程学院",
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/",
+      "sourceYear": 2026,
+      "verification": "官网学院介绍已核对；分年招生与校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-0",
+      "schoolId": "sdpc",
+      "name": "侦查学",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-1",
+      "schoolId": "sdpc",
+      "name": "治安学",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-2",
+      "schoolId": "sdpc",
+      "name": "刑事科学技术",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-3",
+      "schoolId": "sdpc",
+      "name": "经济犯罪侦查",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-4",
+      "schoolId": "sdpc",
+      "name": "交通管理工程",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-5",
+      "schoolId": "sdpc",
+      "name": "公安情报学",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-6",
+      "schoolId": "sdpc",
+      "name": "网络安全与执法",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdpc-7",
+      "schoolId": "sdpc",
+      "name": "国内安全保卫",
+      "code": null,
+      "college": null,
+      "level": "本科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdpc.edu.cn/jyjx/xkzy.htm",
+      "sourceYear": null,
+      "verification": "官网学科专业页已核对；2026章程明确明水就读，各专业分年招生待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-0",
+      "schoolId": "sdsfjy",
+      "name": "刑事执行",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-1",
+      "schoolId": "sdsfjy",
+      "name": "刑事侦查技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-2",
+      "schoolId": "sdsfjy",
+      "name": "司法信息安全",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-3",
+      "schoolId": "sdsfjy",
+      "name": "行政执行",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-4",
+      "schoolId": "sdsfjy",
+      "name": "罪犯心理测量与矫正技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-5",
+      "schoolId": "sdsfjy",
+      "name": "法律事务",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-6",
+      "schoolId": "sdsfjy",
+      "name": "法律文秘",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-7",
+      "schoolId": "sdsfjy",
+      "name": "民事执行",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-8",
+      "schoolId": "sdsfjy",
+      "name": "司法警务",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-9",
+      "schoolId": "sdsfjy",
+      "name": "社区矫正",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-10",
+      "schoolId": "sdsfjy",
+      "name": "应急救援技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-11",
+      "schoolId": "sdsfjy",
+      "name": "安全保卫管理",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-12",
+      "schoolId": "sdsfjy",
+      "name": "建筑消防技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-13",
+      "schoolId": "sdsfjy",
+      "name": "安全技术与管理",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-14",
+      "schoolId": "sdsfjy",
+      "name": "信息安全技术应用",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-15",
+      "schoolId": "sdsfjy",
+      "name": "司法信息技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-16",
+      "schoolId": "sdsfjy",
+      "name": "安全防范技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-17",
+      "schoolId": "sdsfjy",
+      "name": "大数据技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-18",
+      "schoolId": "sdsfjy",
+      "name": "智能安防运营管理",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-19",
+      "schoolId": "sdsfjy",
+      "name": "司法鉴定技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-20",
+      "schoolId": "sdsfjy",
+      "name": "人工智能技术应用",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdsfjy-21",
+      "schoolId": "sdsfjy",
+      "name": "专门矫治教育",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://www.sdsfjy.edu.cn/xygk/xyjj.htm",
+      "sourceYear": 2026,
+      "verification": "2026年4月官网简介列名；学校专业已核对，分年招生和就读校区待核实",
+      "checkedAt": "2026-11-11"
+    },
+    {
+      "id": "sdcmc-0",
+      "schoolId": "sdcmc",
+      "name": "播音与主持",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-1",
+      "schoolId": "sdcmc",
+      "name": "广播影视节目制作",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-2",
+      "schoolId": "sdcmc",
+      "name": "摄影摄像技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-3",
+      "schoolId": "sdcmc",
+      "name": "广告艺术设计",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-4",
+      "schoolId": "sdcmc",
+      "name": "影视动画",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-5",
+      "schoolId": "sdcmc",
+      "name": "人物形象设计",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-6",
+      "schoolId": "sdcmc",
+      "name": "视觉传达设计",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-7",
+      "schoolId": "sdcmc",
+      "name": "动漫设计",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-8",
+      "schoolId": "sdcmc",
+      "name": "数字媒体艺术设计",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-9",
+      "schoolId": "sdcmc",
+      "name": "陶瓷设计与工艺",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-10",
+      "schoolId": "sdcmc",
+      "name": "录音技术与艺术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-11",
+      "schoolId": "sdcmc",
+      "name": "影视编导",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-12",
+      "schoolId": "sdcmc",
+      "name": "电子商务",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-13",
+      "schoolId": "sdcmc",
+      "name": "无人机应用技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-14",
+      "schoolId": "sdcmc",
+      "name": "新闻采编与制作",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-15",
+      "schoolId": "sdcmc",
+      "name": "传播与策划",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-16",
+      "schoolId": "sdcmc",
+      "name": "网络新闻与传播",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-17",
+      "schoolId": "sdcmc",
+      "name": "网络直播与运营",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-18",
+      "schoolId": "sdcmc",
+      "name": "数字广播电视技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-19",
+      "schoolId": "sdcmc",
+      "name": "软件技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-20",
+      "schoolId": "sdcmc",
+      "name": "数字媒体技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-21",
+      "schoolId": "sdcmc",
+      "name": "融媒体技术与运营",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-22",
+      "schoolId": "sdcmc",
+      "name": "人工智能技术应用",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-23",
+      "schoolId": "sdcmc",
+      "name": "移动应用开发",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-24",
+      "schoolId": "sdcmc",
+      "name": "影视多媒体技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-25",
+      "schoolId": "sdcmc",
+      "name": "动漫制作技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-26",
+      "schoolId": "sdcmc",
+      "name": "建筑动画技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-27",
+      "schoolId": "sdcmc",
+      "name": "全媒体广告策划与营销",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-28",
+      "schoolId": "sdcmc",
+      "name": "印刷数字图文技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-29",
+      "schoolId": "sdcmc",
+      "name": "包装策划与设计",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    },
+    {
+      "id": "sdcmc-30",
+      "schoolId": "sdcmc",
+      "name": "数字图文信息处理技术",
+      "code": null,
+      "college": null,
+      "level": "专科",
+      "firstIntakeYear": null,
+      "source": "https://zs.sdcmc.edu.cn/424583/2026/07/40862.html",
+      "sourceYear": 2026,
+      "verification": "2026夏季高考山东省计划列明章丘校区；不推断其他年级及合作培养地点",
+      "checkedAt": "2026-11-11",
+      "campusIds": [
+        "sdcmc-zq"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "school": "齐鲁师范学院",
+      "names": [
+        "食品健康与营养",
+        "食品营养与健康"
+      ],
+      "reason": "2026新增专业介绍的标题和正文名称不一致，尚未核对招生计划，不进入选择器",
+      "source": "https://zsb.qlnu.edu.cn/info/1091/8481.htm"
+    },
+    {
+      "school": "山东电子职业技术学院",
+      "reason": "当前官方主页访问超时，尚未完成当年目录核验，不进入选择器",
+      "source": "https://www.sdcet.edu.cn/"
+    },
+    {
+      "school": "齐鲁理工学院",
+      "reason": "学院简介称8个本科专业，但正文只明确列出7个名称，仅收录明确名称，不补造第8个",
+      "source": "https://www.qlit.edu.cn/jsjxy/xyjj/xyjj/"
+    },
+    {
+      "school": "山东旅游职业学院",
+      "source": "https://www.sdts.net.cn/",
+      "reason": "官网连接失败；检索到旧年度质量报告，不据此补建当前专业及校区"
+    },
+    {
+      "school": "济南工程职业技术学院",
+      "source": "https://www.jngcxy.edu.cn/",
+      "reason": "官网访问超时；待取得校区命名及当年专业的官方依据"
+    },
+    {
+      "school": "山东职业学院",
+      "source": "https://www.sdp.edu.cn/xxgk1/xxzc.htm",
+      "reason": "官网列经十东路23000号；该地址不能直接认定属于章丘，行政区及目录纳入范围另核"
+    }
+  ]
+}

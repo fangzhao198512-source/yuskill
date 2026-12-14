@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+.env
+.env.*
+!.env.example
+.cloudbase/
+.impeccable/
+project.private.config.json
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+deployment/*report*.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+<block wx:if="{{cloudMain && (tab==='recruiter' || tab==='recruiterReview')}}">
+ <view class="page-title">{{tab==='recruiter'?'企业／门店招聘者':'招聘主体审核与管理'}}</view><button disabled="{{cloudBusy}}" class="cloud-job-my-entry" bindtap="openMyJobs">我的岗位／发布草稿</button><button wx:if="{{user.moderator}}" class="cloud-job-review-entry" disabled="{{cloudBusy}}" bindtap="openJobQueue">岗位审核</button>
+ <view class="notice" wx:if="{{recruiterError}}">{{recruiterError}}</view><view class="muted small">{{recruiterDraftStatus}}</view>
+ <view class="panel" wx:if="{{recruiterPending}}"><view class="section">{{recruiterPending.action==='applyRecruiter'?'入驻申请':recruiterPending.action==='grantRecruiterCredits'?'免费额度发放':'主体审核处理'}} · {{recruiterPending.terminal?'后台明确拒绝':'结果未确认'}}</view><view>{{recruiterPending.label || recruiterPending.target.displayName}}</view><view>{{recruiterPending.target.reason}}</view><view class="muted small">保持原请求确认，未知结果不重复创建。</view><button disabled="{{cloudBusy}}" bindtap="retryRecruiterOperation">确认原请求</button><button wx:if="{{recruiterPending.terminal}}" disabled="{{cloudBusy}}" bindtap="clearRejectedRecruiterOperation">清除已拒绝待办并刷新</button></view>
+</block>
+<block wx:if="{{cloudMain && tab==='recruiter'}}">
+ <view class="muted">仅接受绑定企业或门店的招聘者，不开放独立个人招聘。岗位发布功能仍在接入，当前不充值、不收费。</view>
+ <button disabled="{{cloudBusy}}" bindtap="refreshRecruiterOwn">刷新我的入驻状态</button><button wx:if="{{user.moderator}}" class="cloud-recruiter-review-entry" disabled="{{cloudBusy}}" bindtap="openRecruiterQueue">招聘主体审核工作台</button>
+ <view class="panel" wx:if="{{recruiterOwn}}"><view class="section">{{recruiterOwn.application.displayName}}</view><view>{{recruiterOwn.status==='pending'?'待人工核实':recruiterOwn.status==='approved'?'已通过平台内部核实':recruiterOwn.status==='suspended'?'已暂停':'未通过'}}</view><view>{{recruiterOwn.application.legalName}}</view><view>{{recruiterOwn.application.address}}</view><view wx:if="{{recruiterOwn.reviewReason}}">处理说明：{{recruiterOwn.reviewReason}}</view><view>剩余试点发布额度 {{recruiterOwn.credits}} 次</view><view class="muted small">额度不代表已付款，也不替代每个岗位的审核。</view><button wx:if="{{recruiterOwn.status==='rejected'}}" disabled="{{cloudBusy || recruiterPending}}" bindtap="copyRejectedRecruiter">载入未通过申请并修改</button></view>
+ <view class="panel" wx:if="{{recruiterLoaded && (!recruiterOwn || recruiterOwn.status==='rejected')}}">
+ <view class="section">入驻申请</view><view class="muted small">登记标识、联系人及招聘关系用于核实，不展示给浏览岗位的学生；本次同意后提供给平台审核管理员。</view>
+ <picker range="{{['门店','企业']}}" value="{{recruiterForm.type==='company'?1:0}}" disabled="{{cloudBusy || recruiterPending}}" bindchange="recruiterTypeChange"><view class="field">主体类型：{{recruiterForm.type==='company'?'企业':'门店'}}</view></picker>
+ <input class="input" maxlength="100" value="{{recruiterForm.legalName}}" data-key="legalName" disabled="{{cloudBusy || recruiterPending}}" placeholder="登记主体全称" bindinput="recruiterField"/>
+ <input class="input" maxlength="100" value="{{recruiterForm.displayName}}" data-key="displayName" disabled="{{cloudBusy || recruiterPending}}" placeholder="对外企业／门店名称" bindinput="recruiterField"/>
+ <input class="input" maxlength="200" value="{{recruiterForm.address}}" data-key="address" disabled="{{cloudBusy || recruiterPending}}" placeholder="实际企业／门店地址，含门牌铺位" bindinput="recruiterField"/>
+ <input class="input" maxlength="40" value="{{recruiterForm.registrationNumber}}" data-key="registrationNumber" disabled="{{cloudBusy || recruiterPending}}" placeholder="主体登记标识（用于人工核查）" bindinput="recruiterField"/>
+ <input class="input" maxlength="40" value="{{recruiterForm.contactName}}" data-key="contactName" disabled="{{cloudBusy || recruiterPending}}" placeholder="招聘联系人" bindinput="recruiterField"/>
+ <input class="input" maxlength="100" value="{{recruiterForm.contact}}" data-key="contact" disabled="{{cloudBusy || recruiterPending}}" placeholder="可用于核实的联系方式" bindinput="recruiterField"/>
+ <textarea maxlength="200" value="{{recruiterForm.relationship}}" data-key="relationship" disabled="{{cloudBusy || recruiterPending}}" placeholder="与实际用工方的关系，例如店主或受托招聘者" bindinput="recruiterField"/>
+ <textarea maxlength="500" value="{{recruiterForm.note}}" data-key="note" disabled="{{cloudBusy || recruiterPending}}" placeholder="补充核实说明（选填）" bindinput="recruiterField"/>
+ <view class="field">同意提供以上资料用于入驻核实<switch checked="{{recruiterForm.consent}}" disabled="{{cloudBusy || recruiterPending}}" bindchange="recruiterConsent"/></view>
+ <button class="primary cloud-recruiter-apply" disabled="{{cloudBusy || recruiterPending}}" bindtap="submitRecruiter">提交入驻核实</button>
+ </view>
+ <view wx:if="{{!recruiterLoaded && !cloudBusy}}" class="empty">尚未读到当前状态，请刷新后再申请。</view>
+</block>
+<block wx:if="{{cloudMain && tab==='recruiterReview'}}">
+ <view class="filters"><button size="mini" disabled="{{cloudBusy}}" data-status="pending" bindtap="openRecruiterQueue">待核实</button><button size="mini" disabled="{{cloudBusy}}" data-status="approved" bindtap="openRecruiterQueue">已通过</button><button size="mini" disabled="{{cloudBusy}}" data-status="suspended" bindtap="openRecruiterQueue">已暂停</button><button size="mini" disabled="{{cloudBusy}}" data-status="rejected" bindtap="openRecruiterQueue">未通过</button></view>
+ <button disabled="{{cloudBusy}}" bindtap="refreshRecruiters">刷新主体记录</button>
+ <view class="panel" wx:for="{{recruiterRows}}" wx:key="id" data-id="{{item.id}}" bindtap="selectRecruiter"><view>{{item.application.displayName}}</view><view>{{item.application.legalName}} · 剩余{{item.credits}}次试点额度</view></view>
+ <view class="empty" wx:if="{{recruiterQueueLoaded && !recruiterRows.length}}">当前没有这类主体记录。</view><button wx:if="{{recruiterMore || recruiterError}}" disabled="{{cloudBusy}}" bindtap="moreRecruiters">{{recruiterError?'重试当前批次':'继续读取'}}</button>
+ <view class="panel" wx:if="{{recruiterSelection}}">
+ <view class="section">{{recruiterSelection.application.displayName}}</view><view>登记主体：{{recruiterSelection.application.legalName}}</view><view>实际地址：{{recruiterSelection.application.address}}</view><view>登记标识：{{recruiterSelection.application.registrationNumber}}</view><view>联系人：{{recruiterSelection.application.contactName}} · {{recruiterSelection.application.contact}}</view><view>招聘关系：{{recruiterSelection.application.relationship}}</view><view>补充说明：{{recruiterSelection.application.note}}</view>
+ <textarea maxlength="300" value="{{recruiterReviewReason}}" data-key="reason" disabled="{{cloudBusy || recruiterPending}}" placeholder="处理／额度发放说明，会通知申请者" bindinput="recruiterReviewField"/>
+ <textarea maxlength="500" value="{{recruiterFacts}}" data-key="facts" disabled="{{cloudBusy || recruiterPending}}" placeholder="记录实际核实事实和方式；仅存管理员审计，不代表官方认证" bindinput="recruiterReviewField"/>
+ <view>已核实主体及招聘关系／明确本次暂停<switch checked="{{recruiterConfirmed}}" disabled="{{cloudBusy || recruiterPending}}" bindchange="confirmRecruiter"/></view>
+ <button wx:if="{{recruiterSelection.status==='pending' || recruiterSelection.status==='suspended'}}" disabled="{{cloudBusy || recruiterPending}}" data-decision="approved" bindtap="reviewRecruiter">{{recruiterSelection.status==='suspended'?'恢复该主体':'通过入驻核实'}}</button>
+ <button wx:if="{{recruiterSelection.status==='pending'}}" disabled="{{cloudBusy || recruiterPending}}" data-decision="rejected" bindtap="reviewRecruiter">不通过本次申请</button>
+ <button wx:if="{{recruiterSelection.status==='approved'}}" disabled="{{cloudBusy || recruiterPending}}" data-decision="suspended" bindtap="reviewRecruiter">暂停该招聘主体</button>
+ <block wx:if="{{recruiterSelection.status==='approved'}}"><view class="section">免费试点额度</view><view>现有 {{recruiterSelection.credits}} 次，不涉及充值或付款。</view><input class="input" type="number" maxlength="3" value="{{recruiterAmount}}" data-key="amount" disabled="{{cloudBusy || recruiterPending}}" placeholder="本次发放1—100次" bindinput="recruiterReviewField"/><view>明确免费发放本次额度<switch checked="{{recruiterGrantConfirmed}}" disabled="{{cloudBusy || recruiterPending}}" bindchange="confirmRecruiterGrant"/></view><button disabled="{{cloudBusy || recruiterPending}}" bindtap="grantRecruiter">发放免费试点额度</button></block>
+ </view>
+</block>
